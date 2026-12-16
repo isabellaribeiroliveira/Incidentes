@@ -1740,8 +1740,8 @@ body { background: #f4f7f6; }
   window.CI_EMPRESA = "Univale";
   window.CI_LOGO_URL = "";
   /* Links do App da Web do Google Apps Script. Pode ter mais de um: o primeiro que responder é usado. */
-  window.CI_S = [
-    "https://script.google.com/macros/s/AKfycbx3W3XWN0geXX72ljOTK-QyCjytz7NVJVwWV-iHv-bQvWenI1ZEUk6EkLn7XefT-_FqBA/exec"
+  window.CI_API_URLS = [
+    "https://script.google.com/macros/s/AKfycbzHQbPLvut9fdhcl5JD3hgBBtd-2uwj_4EZyATQz6KNQCM64yYjZLn8oRdVpENmPSYRWg/exec"
   ];
 </script>
 <script>
@@ -2328,7 +2328,7 @@ function renderFilters() {
 
 /* Comentários, etiquetas e alertas: gravados na planilha (aba "Comentários e etiquetas")
    e compartilhados com todos que usam o app. O navegador guarda só uma cópia para abrir rápido. */
-const APP_VERSAO = '20261216-150728';
+const APP_VERSAO = '20261216-152433';
 const META_KEY = 'ci_aux_metadata_v1';
 let serverInfo = { carregado: false, versao: '', meta: false };
 const META_MIGRATED_KEY = 'ci_meta_migrated_v1';
