@@ -7,7 +7,7 @@
 <base target="_top">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
 <style>
 /* =========================================================
@@ -858,6 +858,403 @@ html { scroll-behavior: smooth; }
 .etapa-tag { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: #eef2f4; color: #4b6563; }
 .et-pendentes { background: #e2f8f6; color: #087f7b; } .et-correcao { background: #fff4e0; color: #b45309; } .et-postergados { background: #f1ebfe; color: #6d28d9; }
 .et-conferencia { background: #e2f6fa; color: #0e7490; } .et-liberados { background: #e6f5ec; color: #15803d; }
+
+/* =====================================================================
+   v4 — avisos mais leves, brilho suave nas cores de cada etapa, layout mais limpo
+   ===================================================================== */
+/* fechar aviso: rápido */
+.notification-stack .notice-toast { transition: opacity .5s ease, transform .5s var(--ease), max-height .3s ease .35s, padding .3s ease .35s, margin .3s ease .35s; }
+.notification-stack .notice-toast.fade.fast { transition: opacity .2s ease, transform .2s ease, max-height .2s ease .05s, padding .2s ease .05s, margin .2s ease .05s; }
+.notice-toast.urgent-toast::before { animation: none; opacity: .9; }
+.notice-toast.urgent-toast, .notice-panel .alert.urgent-toast { border-width: 1px; box-shadow: 0 10px 26px rgba(15, 40, 40, .12); }
+
+/* brilho suave na própria cor (sem vermelho em tudo) */
+@keyframes glowSoft { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--g) 0%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--g) 22%, transparent); } }
+.grid tr.s-atrasado td { animation: none; }
+.grid tr.s-atrasado .pill.atrasado { --g: #d92d20; animation: glowSoft 2.6s ease-in-out infinite; }
+.grid tr.s-hoje .pill.hoje { --g: #d97706; animation: glowSoft 2.6s ease-in-out infinite; }
+.grid tr.s-pedir .pill.pedir { --g: #d97706; animation: glowSoft 2.6s ease-in-out infinite; }
+.pill.pedir { --pc: #b45309; --pbg: #fff4e0; }
+.row-alert.blink, .sub.due { animation: none; color: #b45309 !important; }
+.sb-nav .tab .tab-n.urgent { --g: var(--c); background: var(--c) !important; color: #fff !important; animation: glowSoft 2.6s ease-in-out infinite; }
+.sb-sub .chip.urgent .chip-ico { --g: var(--c); animation: glowSoft 2.6s ease-in-out infinite; }
+.sb-sub .chip.late.urgent .chip-n { color: var(--c); }
+.bell.urgent { color: #35605d; }
+.bell.urgent svg { animation: none; }
+.bell.urgent .bell-n { --g: #d92d20; animation: glowSoft 2.6s ease-in-out infinite; }
+.bell.ring svg { animation: ring .9s ease 1; }
+
+/* quadros de acompanhamento mais compactos e harmoniosos */
+.stage-monitor { gap: 10px; padding: 0 18px 14px; }
+.monitor-card { padding: 11px 14px; border-radius: 12px; box-shadow: none; }
+.monitor-card .m-value { font-size: 22px; margin: 1px 0 2px; }
+.monitor-card .m-note { font-size: 11.5px; }
+.monitor-months { gap: 5px; margin-top: 7px; }
+.month-chip { padding: 3px 9px; }
+.mc-split { font-size: 10px; }
+
+/* rodapé discreto */
+.foot { font-size: 11.5px; opacity: .85; }
+.ver-info { display: none; }
+#storageInfo { display: none; }
+.notification-stack { width: min(400px, calc(100vw - 28px)); gap: 8px; }
+.notification-stack .notice-toast { padding: 10px 36px 10px 14px; font-size: 13px; line-height: 1.4; border-radius: 12px; }
+.notification-stack .notice-toast .btn { height: 30px; padding: 0 12px; font-size: 12.5px; margin-top: 6px; }
+.notification-stack .notice-toast .n-label { display: block; margin-bottom: 2px; }
+
+/* =====================================================================
+   v5 — NOVO DESIGN: console calmo, barra lateral escura, conteúdo arejado
+   ===================================================================== */
+:root {
+  --font: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --top-h: 64px; --sb-w: 264px;
+  --ink: #12211f; --ink-2: #4b5d5a; --ink-3: #8a9a97;
+  --line: #e7ecea; --line-2: #d9e1de;
+  --surface: #ffffff; --surface-2: #f7f9f8;
+  --teal: #0b9a91; --teal-d: #087a73; --teal-l: #e3f6f3;
+  --sb-bg: #0e2627; --sb-bg2: #12302f; --sb-ink: #d8e7e5; --sb-ink2: #8fb0ac;
+  --c-pend: #0b9a91; --c-pend-bg: #e3f6f3;
+  --c-corr: #e08a1e; --c-corr-bg: #fff3e2;
+  --c-post: #7c5cd6; --c-post-bg: #f0ecfd;
+  --c-conf: #2f86d6; --c-conf-bg: #e6f1fc;
+  --c-lib:  #2b9a5a; --c-lib-bg:  #e6f5ec;
+  --brand-2: #0b9a91;
+}
+body { background: #f2f5f4; color: var(--ink); font-family: var(--font); font-size: 14px; letter-spacing: -.005em; }
+h1, h2, h3, .st-name, .m-value, .tab-n, .chip-n { font-feature-settings: "tnum" 1; }
+
+/* ---------- Cabeçalho ---------- */
+.topbar { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
+.topbar::after { display: none; }
+.topbar.scrolled { box-shadow: 0 6px 24px rgba(14, 38, 39, .07); }
+.topbar-in { padding: 0 24px 0 0; }
+.brand { width: var(--sb-w); height: 100%; padding: 0 20px; background: var(--sb-bg); gap: 12px; flex: none; }
+.brand-logo img { height: 34px; filter: brightness(1.15); }
+.brand-txt { border-left: 1px solid rgba(255,255,255,.12); padding-left: 12px; }
+.brand h1 { color: #fff; font-size: 14.5px; font-weight: 700; letter-spacing: 0; }
+.brand-sub { color: var(--sb-ink2); font-size: 11.5px; }
+.top-actions { gap: 4px; }
+.btn.glass { color: var(--ink-2); font-weight: 600; height: 38px; border-radius: 10px; }
+.btn.glass:hover { background: var(--teal-l); color: var(--teal-d); }
+.icon-btn { border-radius: 10px; color: var(--ink-2); }
+.icon-btn:hover { background: var(--teal-l); color: var(--teal-d); }
+.icon-btn.refresh, .bell { border: 1px solid var(--line); background: #fff; }
+
+/* ---------- Barra lateral escura ---------- */
+.sidebar { background: linear-gradient(180deg, var(--sb-bg) 0%, var(--sb-bg2) 100%); border-right: none; padding: 20px 14px 28px; }
+.sb-title { color: #5f8783; padding: 0 12px 12px; font-size: 10.5px; letter-spacing: .14em; }
+.sb-nav { gap: 4px; }
+.sb-nav .tab { padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; }
+.sb-nav .tab:hover { background: rgba(255,255,255,.05); }
+.sb-nav .st-ico { width: 32px; height: 32px; border-radius: 9px; background: color-mix(in srgb, var(--c) 22%, transparent); color: color-mix(in srgb, var(--c) 70%, #fff); }
+.sb-nav .st-name { color: var(--sb-ink); font-weight: 600; font-size: 13.5px; }
+.sb-nav .st-desc { color: #6f948f; font-size: 11px; }
+.sb-nav .tab .tab-n { background: rgba(255,255,255,.08); color: var(--sb-ink); font-size: 12px; height: 22px; min-width: 28px; }
+.sb-nav .tab[aria-selected="true"] { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.08); box-shadow: none; }
+.sb-nav .tab[aria-selected="true"]::before { left: -14px; width: 3px; background: color-mix(in srgb, var(--c) 80%, #fff); }
+.sb-nav .tab[aria-selected="true"] .st-ico { background: var(--c); color: #fff; }
+.sb-nav .tab[aria-selected="true"] .st-name { color: #fff; }
+.sb-nav .tab[aria-selected="true"] .st-desc { color: #9cbcb8; }
+.sb-nav .tab[aria-selected="true"] .tab-n { background: #fff; color: var(--sb-bg); }
+.sb-nav .tab .tab-n.urgent { background: var(--c) !important; color: #fff !important; }
+.sb-nav .tab .tab-n.hot::after { box-shadow: 0 0 0 2px var(--sb-bg); background: #ff6b5e; }
+.sb-sub { border-left-color: rgba(255,255,255,.1); margin: 4px 0 12px 27px; padding-left: 10px; }
+.sb-sub .chip { color: #b3cbc8; height: 32px; }
+.sb-sub .chip:hover { background: rgba(255,255,255,.06); }
+.sb-sub .chip.active { background: rgba(255,255,255,.1); color: #fff; }
+.sb-sub .chip-ico { background: color-mix(in srgb, var(--c) 25%, transparent); color: color-mix(in srgb, var(--c) 60%, #fff); }
+.sb-sub .chip .chip-n { color: #e6f2f0; }
+.sb-sub .chip.zero .chip-n { color: #5f8783; }
+.sb-sub .chip.late:not(.zero) .chip-n { color: #ff8a80; }
+.sb-sub .chip.today:not(.zero) .chip-n { color: #ffb45e; }
+.sb-sub .chip.ok:not(.zero) .chip-n { color: #6fdc9f; }
+
+/* ---------- Área principal ---------- */
+.app { padding: 26px 30px 40px; }
+.panel { border: 1px solid var(--line); border-top: none; border-radius: 20px; box-shadow: 0 1px 2px rgba(14,38,39,.04), 0 12px 36px rgba(14,38,39,.05); background: #fff; }
+.panel-head { padding: 22px 24px 18px; background: #fff; border-bottom: none; align-items: flex-end; }
+.panel-title h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.panel-title h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--stage); box-shadow: 0 0 0 4px color-mix(in srgb, var(--stage) 18%, transparent); }
+.panel-title p { color: var(--ink-3); font-size: 13px; margin-top: 4px; }
+.toolbar { gap: 8px; }
+.search input { height: 42px; border-radius: 12px; background: var(--surface-2); border: 1px solid transparent; padding-left: 40px; transition: background .2s, border-color .2s, box-shadow .2s; }
+.search input:focus { background: #fff; border-color: var(--teal); outline: none; box-shadow: 0 0 0 4px var(--teal-l); }
+.search svg { left: 14px; top: 14px; }
+.btn { height: 42px; border-radius: 12px; font-weight: 600; border-color: var(--line-2); }
+.btn.primary { background: var(--ink); border-color: var(--ink); box-shadow: 0 6px 16px rgba(18,33,31,.18); }
+.btn.primary:hover { background: #1f3532; border-color: #1f3532; }
+.badge { background: var(--teal); }
+
+/* Quadros de acompanhamento: faixa suave e alinhada */
+.stage-monitor { padding: 0 24px 20px; gap: 12px; }
+.monitor-card { border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 14px 16px; transition: transform .2s var(--ease), box-shadow .2s, background .2s; }
+.monitor-card .m-label { color: var(--ink-3); font-size: 10.5px; letter-spacing: .1em; font-weight: 700; }
+.monitor-card .m-value { font-size: 26px; color: var(--ink); letter-spacing: -.02em; }
+.monitor-card.danger { background: #fff7f6; border-color: #f6dedb; }
+.monitor-card.danger .m-value { color: #c8372b; }
+.monitor-card.warning { background: #fffaf2; border-color: #f4e5cc; }
+.monitor-card.warning .m-value { color: #c27512; }
+.monitor-card.clickable:hover { background: #fff; box-shadow: 0 10px 24px rgba(14,38,39,.07); }
+.month-chip { background: #fff; border-color: var(--line-2); color: var(--ink-2); padding: 4px 10px; }
+.month-chip:hover { border-color: var(--teal); color: var(--teal-d); background: #fff; }
+.month-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* Filtros ativos e painel de filtros */
+.flt-active { background: #fff; border-top: 1px solid var(--line); border-bottom: none; padding: 12px 24px; }
+.fchip { background: var(--teal-l); border-color: transparent; color: var(--teal-d); }
+.filters { background: var(--surface-2); border-top: 1px solid var(--line); padding: 18px 24px; }
+.flt-group { border-color: var(--line); border-radius: 14px; }
+.flt-group legend { color: var(--teal-d); }
+.qchip.on { background: var(--ink); border-color: var(--ink); }
+
+/* ---------- Tabela ---------- */
+.sheet-scroll { border-top: 1px solid var(--line); }
+.grid th, .grid td { padding-left: 12px; padding-right: 12px; }
+.grid thead th { background: #fbfcfc; color: var(--ink-3); font-size: 10.5px; letter-spacing: .09em; font-weight: 700; height: 44px; border-bottom: 1px solid var(--line) !important; }
+.grid thead th .arrow { color: var(--ink); }
+.grid tbody td { height: 62px; border-bottom: 1px solid #f0f3f2 !important; font-size: 13.5px; }
+.grid tbody tr td { background: #fff !important; }
+.grid tbody tr:hover td { background: #f8faf9 !important; }
+.grid tbody tr td:first-child { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--row, transparent) 85%, transparent) !important; padding-left: 22px; }
+.grid tbody tr.s-atrasado td { background: #fffafa !important; }
+.grid tbody tr.tag-ready td { background: #f6fcf8 !important; }
+.grid td.date { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.grid td.strong { color: var(--ink); font-weight: 700; }
+.pill { padding: 4px 10px 4px 9px; font-size: 12px; font-weight: 700; border-radius: 8px; }
+.pill::before { width: 6px; height: 6px; }
+.act { height: 34px; border-radius: 10px; font-weight: 700; font-size: 12.5px; border-color: var(--line-2); }
+.act.go { background: color-mix(in srgb, var(--stage) 12%, #fff); color: color-mix(in srgb, var(--stage) 85%, #000); border-color: color-mix(in srgb, var(--stage) 25%, #fff); }
+.act.go:hover { background: var(--stage); color: #fff; border-color: var(--stage); filter: none; }
+.act.more { width: 34px; color: var(--ink-3); }
+.local-tag.ready { background: #e6f5ec; color: #1f7a45; }
+.cmt-chip { border-radius: 8px; }
+
+/* Vazio */
+.empty { padding: 64px 20px; }
+.empty .em-ico { font-size: 34px; opacity: .8; }
+
+/* Painéis laterais (janelas) */
+dialog.drawer { border-radius: 22px 0 0 22px; }
+dialog.drawer .dlg-head { background: #fff; padding: 26px 28px 18px; }
+dialog.drawer .dlg-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -.015em; }
+dialog.drawer .dlg-body { padding: 20px 28px; }
+dialog.drawer .dlg-foot { padding: 16px 28px; background: #fbfcfc; }
+.field input, .field select, .field textarea, .filters select { height: 42px; border-radius: 10px; border-color: var(--line-2); }
+.field textarea { height: auto; }
+.field input:focus, .field select:focus, .field textarea:focus, .filters select:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 4px var(--teal-l); }
+.field label, .filters label { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+.calc-box { background: var(--teal-l); color: var(--teal-d); border-radius: 12px; }
+
+/* Avisos */
+.notification-stack .notice-toast { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(14,38,39,.14); }
+.notification-stack .notice-toast::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 12px 0 0 12px; background: var(--teal); opacity: 1; }
+.notification-stack .notice-toast.urgent::before { background: #d92d20; }
+.notification-stack .notice-toast.today-n::before, .notification-stack .notice-toast.correction-age::before { background: #e08a1e; }
+.notification-stack .notice-toast.follow::before { background: #d92d20; }
+.notification-stack .notice-toast .n-label { color: var(--ink-3); opacity: 1; }
+.notification-stack .notice-toast b { color: var(--ink); }
+.notification-stack .notice-toast .btn { background: var(--ink); color: #fff; border-color: var(--ink); }
+.notification-stack .notice-toast::after { background: var(--ink-3); opacity: .2; }
+
+/* Rodapé */
+.foot { padding: 0 6px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .brand { width: auto; background: transparent; padding: 0 6px; }
+  .brand-logo img { filter: none; }
+  .topbar-in { padding: 0 10px; }
+  .sidebar { top: var(--top-h); }
+  .app { padding: 16px 12px 28px; }
+  .panel-head { padding: 16px; }
+  .panel-title h2 { font-size: 20px; }
+  .stage-monitor { padding: 0 16px 16px; }
+}
+@media (max-width: 760px) {
+  .grid tbody tr { background: #fff; border-radius: 14px; margin: 0 12px 10px; border: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--row, transparent); }
+  .grid tbody tr td { height: auto; border: none !important; }
+  .sheet-scroll { background: var(--surface-2); padding-top: 12px; }
+}
+/* v5 ajustes: marca e largura */
+.topbar-in { position: relative; }
+.brand { justify-content: center; }
+.brand-logo img { height: 38px; max-width: 170px; }
+.brand-txt { position: absolute; left: calc(var(--sb-w) + 28px); top: 50%; transform: translateY(-50%); border-left: none; padding-left: 0; }
+.brand h1 { color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.brand-sub { color: var(--ink-3); font-size: 12px; }
+.app { padding: 24px 24px 40px; }
+.grid th, .grid td { padding-left: 10px; padding-right: 10px; }
+.grid tbody tr td:first-child { padding-left: 18px; }
+.grid td.cell-actions { padding-right: 16px; }
+@media (max-width: 1180px) { .brand-txt { display: none; } }
+@media (max-width: 900px) { .brand-txt { display: none; } .brand { justify-content: flex-start; } }
+.grid tbody tr.corr-aging td, .grid tbody tr.s-pedir td { background: #fffcf6 !important; }
+/* quadros de acompanhamento só em Pendentes (nas outras etapas a tabela já mostra tudo) */
+body:not([data-view="pendentes"]) .stage-monitor { display: none; }
+
+/* =====================================================================
+   v6 — mais detalhe e personalidade
+   ===================================================================== */
+/* Saudação / resumo do dia */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; margin-bottom: 20px; padding: 24px 26px; border-radius: 22px; color: #eaf6f4; overflow: hidden;
+  background: radial-gradient(600px 260px at 100% 0%, rgba(42, 214, 196, .28), transparent 60%), radial-gradient(500px 240px at 0% 120%, rgba(47, 134, 214, .22), transparent 60%), linear-gradient(135deg, #0e2627 0%, #12403d 55%, #0d5651 100%);
+  box-shadow: 0 18px 40px rgba(14, 38, 39, .18); animation: panelEnter .45s var(--ease) both; }
+.hero::before { content: ""; position: absolute; right: -80px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%; border: 44px solid rgba(255,255,255,.04); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(90deg, transparent 40%, #000); pointer-events: none; }
+.hero-main, .hero-side { position: relative; z-index: 1; }
+.hero-hi { margin: 0 0 4px; font-size: 13px; color: #9fd8d1; font-weight: 600; }
+.hero-t { margin: 0 0 18px; font-size: 21px; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; color: #fff; max-width: 680px; }
+.hero-t b { padding: 0 6px; border-radius: 6px; font-weight: 800; }
+.t-red { background: rgba(255, 107, 94, .22); color: #ffb3aa; } .t-amber { background: rgba(255, 180, 94, .2); color: #ffd29c; } .t-blue { background: rgba(120, 190, 255, .2); color: #b9dcff; }
+.hero-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.hcard { --hc: #5eead4; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; font: inherit; transition: background .2s, transform .2s var(--ease), border-color .2s; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hcard:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); border-color: color-mix(in srgb, var(--hc) 50%, transparent); }
+.hc-ico { grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--hc) 22%, transparent); color: var(--hc); }
+.hc-n { font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.hc-l { font-size: 12px; color: #a9cbc7; font-weight: 600; }
+.hcard.c-late { --hc: #ff8a80; } .hcard.c-today { --hc: #ffc078; } .hcard.c-ok { --hc: #6fdc9f; } .hcard.c-wait { --hc: #a5c4c0; }
+.hcard.zero { opacity: .55; }
+.hcard.c-late:not(.zero) { border-color: rgba(255,138,128,.45); box-shadow: 0 0 0 0 rgba(255,138,128,.4); animation: heroGlow 2.8s ease-in-out infinite; }
+@keyframes heroGlow { 50% { box-shadow: 0 0 0 6px rgba(255,138,128,.08); } }
+.hero-side { display: flex; align-items: center; gap: 18px; padding-left: 22px; border-left: 1px solid rgba(255,255,255,.1); }
+.hring { --p: 0; flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(#5eead4 calc(var(--p) * 1%), rgba(255,255,255,.1) 0); transition: --p .8s; }
+.hring span { width: 80px; height: 80px; border-radius: 50%; background: #10302f; display: grid; place-content: center; text-align: center; }
+.hring b { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; } .hring small { font-size: 10.5px; color: #8fb0ac; margin-top: 3px; }
+.hero-side-t { display: grid; gap: 4px; min-width: 0; }
+.hero-side-t > b { font-size: 15px; color: #fff; } .hero-side-t > span { font-size: 12.5px; color: #a9cbc7; }
+.hero-next { margin-top: 8px; text-align: left; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #dff1ee; font: inherit; font-size: 12.5px; cursor: pointer; transition: background .2s; }
+.hero-next:hover { background: rgba(255,255,255,.12); }
+.hero-next small { display: block; font-size: 10.5px; color: #8fb0ac; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.hero-next b { color: #fff; }
+
+/* Cabeçalho do painel com a cor da etapa */
+.panel { border-top: none; position: relative; }
+.panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; border-radius: 20px 20px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--stage) 9%, #fff), #fff); pointer-events: none; }
+.panel-head { position: relative; background: transparent; align-items: center; gap: 16px; }
+.panel-ico { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; background: var(--stage); color: #fff; box-shadow: 0 10px 22px color-mix(in srgb, var(--stage) 35%, transparent); flex: none; }
+.panel-ico svg { width: 24px; height: 24px; }
+.panel-title { margin-right: auto; }
+.panel-title h2::before { display: none; }
+.stage-monitor, .flt-active, .sheet-scroll, .filters { position: relative; }
+
+/* Local com bolinha de cor, pessoa com avatar */
+.loc { display: inline-flex; align-items: center; gap: 7px; }
+.loc i { width: 8px; height: 8px; border-radius: 3px; background: var(--lc); flex: none; }
+.grid td.strong .sub { padding-left: 15px; }
+.person { display: inline-flex; align-items: center; gap: 9px; }
+.av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; background: var(--ac); flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3px color-mix(in srgb, var(--ac) 30%, transparent); }
+.pname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+
+/* Barra de prazo */
+.pbar { display: grid; gap: 5px; min-width: 70px; }
+.pbar-n { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; } .pbar-n b { color: var(--ink); font-size: 14px; }
+.pbar-t { height: 6px; border-radius: 6px; background: #edf1f0; overflow: hidden; }
+.pbar-t span { display: block; height: 100%; border-radius: 6px; transition: width .6s var(--ease); }
+
+/* Linha do tempo: e-mail → Fluig → conferido */
+.steps { display: flex; align-items: center; margin-top: 6px; }
+.steps .st { width: 9px; height: 9px; border-radius: 50%; background: #e3e9e7; border: 2px solid #e3e9e7; flex: none; }
+.steps .st.ok { background: var(--c-lib); border-color: var(--c-lib); }
+.steps .st.now { background: #fff; border-color: var(--stage); box-shadow: 0 0 0 3px color-mix(in srgb, var(--stage) 18%, transparent); }
+.steps .st-l { width: 14px; height: 2px; background: #e3e9e7; }
+.steps .st.ok + .st-l { background: var(--c-lib); }
+
+/* Sidebar: rodapé decorativo */
+.sidebar::after { content: "Univale · Controle de Incidentes"; display: block; margin: 26px 12px 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); font-size: 10.5px; color: #5f8783; letter-spacing: .04em; }
+
+@media (max-width: 1180px) { .hero { grid-template-columns: 1fr; } .hero-side { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; } }
+@media (max-width: 760px) {
+  .hero { padding: 18px; border-radius: 18px; } .hero-t { font-size: 17px; }
+  .hero-cards { grid-template-columns: 1fr 1fr; }
+  .panel-ico { width: 40px; height: 40px; border-radius: 12px; }
+  .grid td.strong .sub { padding-left: 0; }
+}
+
+.panel-head { flex-wrap: wrap; }
+.panel-title { flex: 1 1 260px; min-width: 0; }
+.panel-head .toolbar { flex: 0 1 620px; }
+.pbar { min-width: 96px; }
+.pbar-lim { color: var(--ink-3); font-weight: 600; margin-left: 4px; }
+.grid td.obs { max-width: 180px; }
+@media (max-width: 900px) {
+  .brand { align-items: center; height: var(--top-h); }
+  .brand-logo, .brand-logo.has-img, .brand-logo img { height: 30px !important; }
+}
+@media (max-width: 760px) { .hero-side { display: none; } .hero-t { margin-bottom: 14px; } }
+
+/* =====================================================================
+   v7 — tema claro e limpo
+   ===================================================================== */
+:root { --sb-bg: #f7faf9; --sb-bg2: #f2f7f6; }
+body { background: #f4f7f6; }
+.em-ico:empty { display: none; }
+
+/* marca e barra lateral claras */
+.brand { background: #fff; border-right: 1px solid var(--line); }
+.brand-logo img { filter: none; }
+.sidebar { background: #fbfcfc; border-right: 1px solid var(--line); }
+.sb-title { color: var(--ink-3); }
+.sb-nav .tab:hover { background: #f0f5f4; }
+.sb-nav .st-ico { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+.sb-nav .st-name { color: var(--ink); }
+.sb-nav .st-desc { color: var(--ink-3); }
+.sb-nav .tab .tab-n { background: color-mix(in srgb, var(--c) 12%, #fff); color: color-mix(in srgb, var(--c) 85%, #000); }
+.sb-nav .tab[aria-selected="true"] { background: #fff; border-color: var(--line); box-shadow: 0 4px 14px rgba(14,38,39,.06); }
+.sb-nav .tab[aria-selected="true"]::before { background: var(--c); }
+.sb-nav .tab[aria-selected="true"] .st-name { color: var(--ink); }
+.sb-nav .tab[aria-selected="true"] .st-desc { color: var(--ink-3); }
+.sb-nav .tab[aria-selected="true"] .tab-n { background: var(--c); color: #fff; }
+.sb-nav .tab .tab-n.hot::after { box-shadow: 0 0 0 2px #fbfcfc; }
+.sb-sub { border-left-color: var(--line); }
+.sb-sub .chip { color: var(--ink-2); }
+.sb-sub .chip:hover { background: #f0f5f4; }
+.sb-sub .chip.active { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(14,38,39,.05); }
+.sb-sub .chip-ico { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+.sb-sub .chip .chip-n { color: var(--ink); }
+.sb-sub .chip.zero .chip-n { color: var(--ink-3); }
+.sb-sub .chip.late:not(.zero) .chip-n { color: var(--late); }
+.sb-sub .chip.today:not(.zero) .chip-n { color: var(--today); }
+.sb-sub .chip.ok:not(.zero) .chip-n { color: var(--ok); }
+.sidebar::after { color: var(--ink-3); border-top-color: var(--line); }
+
+/* resumo do dia claro */
+.hero { color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(14,38,39,.03), 0 10px 30px rgba(14,38,39,.05);
+  background: radial-gradient(520px 240px at 100% 0%, rgba(11, 154, 145, .10), transparent 65%), radial-gradient(460px 220px at 0% 120%, rgba(47, 134, 214, .07), transparent 60%), #fff; }
+.hero::before { border-color: rgba(11, 154, 145, .05); }
+.hero::after { background-image: radial-gradient(rgba(11, 154, 145, .09) 1px, transparent 1px); }
+.hero-hi { color: var(--teal-d); }
+.hero-t { color: var(--ink); }
+.t-red { background: #fdecec; color: #b42318; } .t-amber { background: #fff3e2; color: #b45309; } .t-blue { background: #e6f1fc; color: #1d6fb8; }
+.hcard { background: var(--surface-2); border-color: var(--line); color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hcard:hover { background: #fff; box-shadow: 0 8px 20px rgba(14,38,39,.07); }
+.hc-l { color: var(--ink-3); }
+.hcard.c-late { --hc: #d92d20; } .hcard.c-today { --hc: #d97706; } .hcard.c-ok { --hc: #2b9a5a; } .hcard.c-wait { --hc: #7a8b88; }
+.hc-ico { background: color-mix(in srgb, var(--hc) 12%, #fff); }
+.hc-n { color: var(--hc); }
+.hcard.zero { opacity: .6; } .hcard.zero .hc-n { color: var(--ink-3); }
+.hcard.c-late:not(.zero) { border-color: #f4c7c2; background: #fff8f7; animation: none; }
+.hero-side { border-left-color: var(--line); }
+.hring { background: conic-gradient(var(--teal) calc(var(--p) * 1%), #e8efed 0); }
+.hring span { background: #fff; }
+.hring b { color: var(--ink); } .hring small { color: var(--ink-3); }
+.hero-side-t > b { color: var(--ink); } .hero-side-t > span { color: var(--ink-3); }
+.hero-next { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+.hero-next:hover { background: #fff; }
+.hero-next small { color: var(--ink-3); } .hero-next b { color: var(--ink); }
+
+/* botão principal claro */
+.btn.primary { background: var(--teal); border-color: var(--teal); box-shadow: 0 6px 16px rgba(11,154,145,.22); }
+.btn.primary:hover { background: var(--teal-d); border-color: var(--teal-d); }
+.month-chip.active, .qchip.on { background: var(--teal); border-color: var(--teal); }
+.notification-stack .notice-toast .btn { background: var(--teal); border-color: var(--teal); }
+@media (max-width: 1180px) { .hero-side { border-top-color: var(--line); } }
+/* brilho leve e lento (não cansa com o tempo) */
+@keyframes glowSoft { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--g) 0%, transparent); } 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g) 13%, transparent); } }
+.grid tr.s-atrasado .pill.atrasado, .grid tr.s-hoje .pill.hoje, .grid tr.s-pedir .pill.pedir,
+.sb-nav .tab .tab-n.urgent, .sb-sub .chip.urgent .chip-ico, .bell.urgent .bell-n { animation-duration: 3.6s; }
+@keyframes heroGlowSoft { 50% { box-shadow: 0 0 0 4px rgba(217,45,32,.07); } }
+.hcard.c-late:not(.zero) { animation: heroGlowSoft 3.6s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -879,7 +1276,7 @@ html { scroll-behavior: smooth; }
       <button class="btn glass" id="btnInsights" title="Indicadores e acompanhamento"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Indicadores</span></button>
       <button class="btn glass" id="btnSettings" title="Feriados e configurações">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span class="lbl">Feriados</span></button>
-      <button class="btn glass hidden" id="btnLock" title="Senha de edição">🔒 <span class="lbl">Entrar para editar</span></button>
+      <button class="btn glass hidden" id="btnLock" title="Senha de edição"><span class="lbl">Entrar para editar</span></button>
       <button class="icon-btn refresh" id="btnRefresh" type="button" title="Atualizar dados agora" aria-label="Atualizar dados"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
       <button class="icon-btn bell" id="btnBell" type="button" title="Notificações" aria-haspopup="true" aria-expanded="false" aria-controls="noticePanel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-n hidden" id="bellCount">0</span></button>
     </div>
@@ -890,7 +1287,7 @@ html { scroll-behavior: smooth; }
   </div>
 </header>
 
-<div class="upd-bar hidden" id="updBar" role="alert"><span>✨ <b>Nova versão do Controle de Incidentes disponível.</b> Recarregue para usar as melhorias.</span><button type="button" class="btn" id="updReload">Recarregar agora</button></div>
+<div class="upd-bar hidden" id="updBar" role="alert"><span><b>Nova versão do Controle de Incidentes disponível.</b> Recarregue para usar as melhorias.</span><button type="button" class="btn" id="updReload">Recarregar agora</button></div>
 <div class="notification-stack" id="notificationStack" aria-live="polite"></div>
 <div class="sb-backdrop" id="sbBackdrop"></div>
 
@@ -915,7 +1312,7 @@ html { scroll-behavior: smooth; }
 <div class="app">
   <div class="alert conn-alert hidden" id="alertConn" role="alert"></div>
   <div class="alert conn-alert hidden" id="alertMeta" role="alert"></div>
-  <div class="alert info hidden" id="modeInfo">👁 Modo consulta: você vê todos os registros, mas só o responsável pode alterar.</div>
+  <div class="alert info hidden" id="modeInfo">Modo consulta: você vê todos os registros, mas só o responsável pode alterar.</div>
   <!-- Fontes das notificações (exibidas no empilhamento e no sino) -->
   <div class="notice-src" aria-hidden="true">
     <div class="alert conf hidden" id="alertConf"></div>
@@ -924,8 +1321,10 @@ html { scroll-behavior: smooth; }
     <div class="alert correction-age hidden" id="alertCorrectionAge"></div>
   </div>
 
+  <section class="hero" id="hero" aria-label="Resumo do dia"></section>
   <main class="panel">
     <div class="panel-head">
+      <div class="panel-ico" id="stageIco" aria-hidden="true"></div>
       <div class="panel-title">
         <h2 id="stageTitle">Pendentes</h2>
         <p id="stageDesc"></p>
@@ -950,15 +1349,15 @@ html { scroll-behavior: smooth; }
     <div class="filters hidden" id="filters">
       <div class="flt-quick">
         <span class="flt-title">Atalhos</span>
-        <button type="button" class="qchip" data-quick="mes_atual">📅 Este mês</button>
-        <button type="button" class="qchip" data-quick="mes_passado">📅 Mês passado</button>
-        <button type="button" class="qchip red" data-quick="atrasado">🔴 Atrasados</button>
-        <button type="button" class="qchip amber" data-quick="hoje">🟠 Vencem hoje</button>
-        <button type="button" class="qchip" data-quick="sem_analise">⏳ Sem análise +4 dias</button>
-        <button type="button" class="qchip" data-quick="correcao_2">📣 Pedir retorno</button>
-        <button type="button" class="qchip" data-quick="comentarios">💬 Retorno sinalizado</button>
-        <button type="button" class="qchip" data-quick="abertos">📂 Tudo em aberto</button>
-        <button type="button" class="qchip" data-quick="todos">📊 Acumulado do mês</button>
+        <button type="button" class="qchip" data-quick="mes_atual">Este mês</button>
+        <button type="button" class="qchip" data-quick="mes_passado">Mês passado</button>
+        <button type="button" class="qchip red" data-quick="atrasado">Atrasados</button>
+        <button type="button" class="qchip amber" data-quick="hoje">Vencem hoje</button>
+        <button type="button" class="qchip" data-quick="sem_analise">Sem análise +4 dias</button>
+        <button type="button" class="qchip" data-quick="correcao_2">Pedir retorno</button>
+        <button type="button" class="qchip" data-quick="comentarios">Retorno sinalizado</button>
+        <button type="button" class="qchip" data-quick="abertos">Tudo em aberto</button>
+        <button type="button" class="qchip" data-quick="todos">Acumulado do mês</button>
       </div>
       <div class="flt-groups">
         <fieldset class="flt-group"><legend>Período</legend>
@@ -1142,7 +1541,7 @@ html { scroll-behavior: smooth; }
   <div class="dlg">
     <div class="dlg-head"><h2>Teste de conexão</h2><p>Verifica cada link do Google Apps Script configurado no app.</p></div>
     <div class="dlg-body"><div id="dgList"></div>
-      <div class="note">Se todos derem ❌: no Apps Script, confira se o Code.gs está colado e salvo e faça <b>Implantar › Gerenciar implantações › ✏️ › Nova versão › Implantar</b>, com acesso “Qualquer pessoa” e executar como “Eu”.</div></div>
+      <div class="note">Se todos derem : no Apps Script, confira se o Code.gs está colado e salvo e faça <b>Implantar › Gerenciar implantações › › Nova versão › Implantar</b>, com acesso “Qualquer pessoa” e executar como “Eu”.</div></div>
     <div class="dlg-foot"><button type="button" class="btn" data-close>Fechar</button><button type="button" class="btn primary" id="btnDiag2">Testar de novo</button></div>
   </div>
 </dialog>
@@ -1225,7 +1624,7 @@ html { scroll-behavior: smooth; }
 <!-- Recursos locais de acompanhamento: não alteram o fluxo nem o backend -->
 <dialog id="dlgCode" class="small">
   <form class="dlg" id="formCode" novalidate autocomplete="off">
-    <div class="dlg-head"><h2>🔒 Código de conferência</h2><p>Necessário para <b id="codeAcao">alterar</b>. O código é pedido toda vez e não fica salvo.</p></div>
+    <div class="dlg-head"><h2>Código de conferência</h2><p>Necessário para <b id="codeAcao">alterar</b>. O código é pedido toda vez e não fica salvo.</p></div>
     <div class="dlg-body">
       <div class="field"><label for="codeInput">Código</label><input type="password" id="codeInput" name="ci-code-nosave" autocomplete="new-password" inputmode="numeric"></div>
       <div class="dup-hint hidden" id="codeErr">Código incorreto. Tente novamente.</div>
@@ -1235,7 +1634,7 @@ html { scroll-behavior: smooth; }
 </dialog>
 <dialog id="dlgComments" class="wide"><div class="dlg">
   <div class="dlg-head"><h2>Histórico de comentários</h2><p id="commentSummary"></p></div>
-  <div class="dlg-body"><div class="cmt-shared">👥 Os comentários e etiquetas ficam salvos na planilha e aparecem para todos que usam o app.</div><div class="form-grid" style="margin-bottom:10px"><div class="field"><label class="req" for="commentAuthor">Seu nome</label><input id="commentAuthor" autocomplete="off" placeholder="Ex.: Lara"></div><div class="field"><label for="commentKind">Tipo de registro</label><select id="commentKind"><option value="Comentário / retorno">Comentário / retorno</option><option value="Reenvio / cobrança">Reenvio / cobrança</option><option value="Providência do aprendiz">Providência do aprendiz</option></select></div></div><div class="field" style="margin-top:10px"><label for="commentText">Descrição</label><textarea id="commentText" rows="3" placeholder="Registre a devolutiva, observação ou providência..."></textarea></div>
+  <div class="dlg-body"><div class="cmt-shared">Os comentários e etiquetas ficam salvos na planilha e aparecem para todos que usam o app.</div><div class="form-grid" style="margin-bottom:10px"><div class="field"><label class="req" for="commentAuthor">Seu nome</label><input id="commentAuthor" autocomplete="off" placeholder="Ex.: Lara"></div><div class="field"><label for="commentKind">Tipo de registro</label><select id="commentKind"><option value="Comentário / retorno">Comentário / retorno</option><option value="Reenvio / cobrança">Reenvio / cobrança</option><option value="Providência do aprendiz">Providência do aprendiz</option></select></div></div><div class="field" style="margin-top:10px"><label for="commentText">Descrição</label><textarea id="commentText" rows="3" placeholder="Registre a devolutiva, observação ou providência..."></textarea></div>
     <div class="row-inline" style="margin-top:8px"><label class="check"><input type="checkbox" id="commentAlert"> Sinalizar para a outra pessoa conferir (aparece no sino e na linha)</label><span class="foot-gap"></span><button class="btn primary" id="commentSave" type="button">Registrar comentário</button></div>
     <div class="section-title">Registros anteriores</div><div class="list" id="commentList"></div>
   </div><div class="dlg-foot"><button class="btn" type="button" data-close>Fechar</button></div>
@@ -1257,16 +1656,16 @@ html { scroll-behavior: smooth; }
   window.CI_LOGO_URL = "";
   /* Links do App da Web do Google Apps Script. Pode ter mais de um: o primeiro que responder é usado. */
   window.CI_API_URLS = [
-    "https://script.google.com/macros/s/AKfycbwstD8zllHodovMlsjngLkLq_XVtDGArXDvcBk5A1P9qospgLAqDZhHDRUahy75nJBVyQ/exec"
+    "https://script.google.com/macros/s/AKfycbzHQbPLvut9fdhcl5JD3hgBBtd-2uwj_4EZyATQz6KNQCM64yYjZLn8oRdVpENmPSYRWg/exec"
   ];
 </script>
 <script>
 /* =========================================================
    Controle de Incidentes — lógica do aplicativo
    Os dados SEMPRE ficam na planilha Google (Code.gs):
-   • Aberto pelo link do Google → usa google.script.run
-   • Aberto pelo GitHub → usa a API do mesmo script (window.CI_API_URL)
-   • Sem nenhum dos dois → modo de teste local no navegador
+   • Aberto pelo link do Google usa google.script.run
+   • Aberto pelo GitHub usa a API do mesmo script (window.CI_API_URL)
+   • Sem nenhum dos dois modo de teste local no navegador
    ========================================================= */
 'use strict';
 
@@ -1421,7 +1820,7 @@ function saveOutbox() { try { localStorage.setItem(OUT_KEY, JSON.stringify(outbo
 function updatePending() {
   const el = $('pendingInfo'); if (!el) return;
   el.classList.toggle('hidden', !outbox.length);
-  el.textContent = outbox.length === 1 ? '⏳ 1 alteração aguardando envio' : `⏳ ${outbox.length} alterações aguardando envio`;
+  el.textContent = outbox.length === 1 ? '1 alteração aguardando envio' : `${outbox.length} alterações aguardando envio`;
 }
 function queueOp(op) { outbox = outbox.filter(o => opId(o) !== opId(op)); outbox.push(op); saveOutbox(); }
 const runOp = op => (op.type === 'save' ? Store.saveIncident(op.inc, op.code) : op.type === 'meta' ? Store.metaOp(op.id, op.op) : Store.deleteIncident(op.id, op.info, op.code));
@@ -1469,7 +1868,7 @@ function isBusiness(iso) {
 }
 /* Data limite = data de envio do e-mail + N dias úteis.
    Padrão: o dia do envio não conta (a contagem começa no próximo dia útil).
-   Configurável em Feriados → "Contar o próprio dia do envio". */
+   Configurável em Feriados "Contar o próprio dia do envio". */
 function calcLimite(email, prazo) {
   if (!email) return '';
   let n = Math.max(1, Number(prazo) || state.settings.prazoPadrao || 4);
@@ -1492,16 +1891,16 @@ function diasDecorridos(email, ate) {
 }
 
 const SIT = {
-  atrasado: { label: 'Atrasado', icon: '🔴' },
-  hoje: { label: 'Liberar hoje', icon: '🟠' },
-  emdia: { label: 'Em dia', icon: '🟢' },
-  semdata: { label: 'Aguardando e-mail', icon: '✉️' },
-  pedir: { label: 'Pedir retorno', icon: '📣' },
-  postergado: { label: 'Postergado', icon: '⏸' },
-  tratar: { label: 'Tratar postergado', icon: '⏰' },
-  correcao: { label: 'Em correção', icon: '↩️' },
-  conferir: { label: 'A conferir', icon: '🔍' },
-  liberado: { label: 'Finalizado', icon: '✅' },
+  atrasado: { label: 'Atrasado', icon: '' },
+  hoje: { label: 'Liberar hoje', icon: '' },
+  emdia: { label: 'Em dia', icon: '' },
+  semdata: { label: 'Aguardando e-mail', icon: '' },
+  pedir: { label: 'Pedir retorno', icon: '' },
+  postergado: { label: 'Postergado', icon: '' },
+  tratar: { label: 'Tratar postergado', icon: '' },
+  correcao: { label: 'Em correção', icon: '' },
+  conferir: { label: 'A conferir', icon: '' },
+  liberado: { label: 'Finalizado', icon: '' },
 };
 const SIT_ORDER = { pedir: 0, atrasado: 0, tratar: 0, hoje: 1, emdia: 2, semdata: 3, correcao: 4, conferir: 4, postergado: 4, liberado: 5 };
 const STATUS_LABEL = { pendente: 'Pendente', correcao: 'Em correção', postergado: 'Postergado', conferencia: 'A conferir', liberado: 'Finalizado' };
@@ -1565,7 +1964,7 @@ function actionsFor(inc) {
     return [['email', 'Registrar e-mail', 'go'], ['correcao', 'Enviar para correção'], ['postergar', 'Postergar'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']];
   if (v === 'correcao') {
     const pedir = correctionNeedsFollowup(inc);
-    return [pedir ? ['pedir', '📣 Pedi retorno', 'go'] : ['devolutiva', 'Registrar devolutiva', 'go'],
+    return [pedir ? ['pedir', 'Pedi retorno', 'go'] : ['devolutiva', 'Registrar devolutiva', 'go'],
       pedir ? ['devolutiva', 'Registrar devolutiva'] : ['pedir', 'Registrar pedido de retorno'],
       ['liberar', 'Liberar no Fluig'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']];
   }
@@ -1604,17 +2003,38 @@ const ICON = {
 };
 const pill = (key, sub) => `<span class="sitw"><span class="pill ${key}"><span class="ico">${SIT[key].icon} </span>${SIT[key].label}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span>`;
 
+/* ---------------- Detalhes visuais das linhas ---------------- */
+const PALETA = ['#0b9a91', '#2f86d6', '#7c5cd6', '#d1497b', '#e08a1e', '#2b9a5a', '#c2410c', '#0e7490', '#9333ea', '#4d7c0f'];
+function corDe(txt) { let h = 0; for (const ch of norm(txt)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PALETA[h % PALETA.length]; }
+const iniciais = n => String(n).trim().split(/\s+/).filter(p => p.length > 2 || /^[A-ZÁ-Ú]/.test(p)).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?';
+function nomeCurto(n) { const p = String(n).trim().split(/\s+/); const cap = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); return p.length > 2 ? cap(p[0]) + ' ' + cap(p[p.length - 1]) : p.map(cap).join(' '); }
+/** Barrinha de prazo: quanto dos dias úteis já foi consumido */
+function barraPrazo(i, x) {
+  if (!baseDate(i)) return '<span class="dim">—</span>';
+  const prazo = Number(i.prazo) || state.settings.prazoPadrao;
+  const d = typeof x.dias === 'number' ? x.dias : 0;
+  const pctv = Math.min(100, Math.round((d / prazo) * 100));
+  const cor = x.sit === 'atrasado' ? 'var(--late)' : x.sit === 'hoje' ? 'var(--today)' : x.sit === 'liberado' || x.sit === 'conferir' ? 'var(--c-lib)' : 'var(--teal)';
+  return `<span class="pbar" title="${d} de ${prazo} dias úteis"><span class="pbar-n"><b>${d}</b>/${prazo} d.u.${x.limite ? ` <span class="pbar-lim">até ${fmtBR(x.limite).slice(0, 5)}</span>` : ''}</span><span class="pbar-t"><span style="width:${Math.max(6, pctv)}%;background:${cor}"></span></span></span>`;
+}
+/** Linha do tempo do processo: e-mail liberado no Fluig conferido */
+function etapasMini(i) {
+  const st = [['E-mail', !!i.dataEmail], ['Fluig', !!i.dataLiberacao || i.status === 'conferencia' || i.status === 'liberado'], ['Conferido', i.status === 'liberado']];
+  const atual = st.findIndex(s => !s[1]);
+  return `<span class="steps">${st.map(([n, ok], k) => `<span class="st ${ok ? 'ok' : k === atual ? 'now' : ''}" title="${n}${ok ? ' ✓' : ''}"></span>`).join('<span class="st-l"></span>')}</span>`;
+}
+
 /* ---------------- Colunas por aba ---------------- */
 const C = {
   dataIncidente: { t: 'Data incidente', cls: 'date', v: i => i.dataIncidente, h: i => fmtBR(i.dataIncidente) },
   dataEmail: { t: 'Envio e-mail', cls: 'date', v: i => i.dataEmail, h: i => fmtBR(i.dataEmail) },
-  local: { t: 'Local / Tipo', cls: 'strong', v: i => norm(i.local), h: i => (esc(i.local) || '—') + (i.tipo ? `<span class="sub">${esc(i.tipo)}</span>` : '') },
-  responsavel: { t: 'Responsável', v: i => norm(i.responsavel), h: i => esc(i.responsavel) || '—' },
+  local: { t: 'Local / Tipo', cls: 'strong', v: i => norm(i.local), h: i => i.local ? `<span class="loc"><i style="--lc:${corDe(i.local)}"></i>${esc(i.local)}</span>${i.tipo ? `<span class="sub">${esc(i.tipo)}</span>` : ''}` : '—' },
+  responsavel: { t: 'Responsável', v: i => norm(i.responsavel), h: i => i.responsavel ? `<span class="person"><span class="av" style="--ac:${corDe(i.responsavel)}">${esc(iniciais(i.responsavel))}</span><span class="pname">${esc(nomeCurto(i.responsavel))}</span></span>` : '—' },
   tipo: { t: 'Tipo', v: i => norm(i.tipo), h: i => esc(i.tipo) || '—' },
   prazo: { t: 'Prazo', cls: 'num', v: i => Number(i.prazo) || 0, h: i => `<span title="dias úteis">${i.prazo || state.settings.prazoPadrao}</span>` },
   limite: { t: 'Data limite', cls: 'date', v: (i, x) => x.limite, h: (i, x) => `<b>${fmtBR(x.limite)}</b>` + (i.inicioPrazo ? '<span class="sub">recontado da devolutiva</span>' : '') },
-  dias: { t: 'Dias', cls: 'num', v: (i, x) => x.dias, h: (i, x) => (i.dataEmail ? x.dias : '—') },
-  sit: { t: 'Situação', cls: 'wide', v: (i, x) => SIT_ORDER[x.sit] * 1e9 + (x.limite ? Number(x.limite.replace(/-/g, '')) : 99999999), h: (i, x) => pill(x.sit, x.sub) },
+  dias: { t: 'Prazo', v: (i, x) => x.dias, h: (i, x) => barraPrazo(i, x) },
+  sit: { t: 'Situação', cls: 'wide', v: (i, x) => SIT_ORDER[x.sit] * 1e9 + (x.limite ? Number(x.limite.replace(/-/g, '')) : 99999999), h: (i, x) => pill(x.sit, x.sub) + etapasMini(i) },
   observacao: { t: 'Observação', cls: 'obs', v: i => norm(i.observacao), h: i => esc(i.observacao) || '<span class="dim">—</span>' },
   motivoPost: { t: 'Motivo', cls: 'obs', v: i => norm(i.motivoPost), h: i => esc(i.motivoPost) || '—' },
   dataPost: { t: 'Postergado em', cls: 'date', v: i => i.dataPost, h: i => fmtBR(i.dataPost) },
@@ -1627,7 +2047,7 @@ const C = {
     const venc = prox && prox <= state.today;
     return `<b>${p.length ? plural(p.length, 'pedido', 'pedidos') : 'Nenhum pedido'}</b>` +
       (p.length ? `<span class="sub">último ${fmtBR(p[p.length - 1])}</span>` : '') +
-      (prox ? `<span class="sub ${venc ? 'due' : ''}">${venc ? '📣 pedir ' + (prox < state.today ? 'desde ' + fmtBR(prox) : 'hoje') : 'próximo ' + fmtBR(prox)}</span>` : ''); } },
+      (prox ? `<span class="sub ${venc ? 'due' : ''}">${venc ? 'pedir ' + (prox < state.today ? 'desde ' + fmtBR(prox) : 'hoje') : 'próximo ' + fmtBR(prox)}</span>` : ''); } },
   diasLib: { t: 'Dias até liberar', cls: 'num', v: (i, x) => x.dias, h: (i, x) => (i.dataEmail && i.dataLiberacao ? x.dias : '—') },
   noPrazo: { t: 'Situação', cls: 'wide', v: (i, x) => (x.noPrazo ? 0 : 1), h: (i, x) => pill('liberado', x.sub) },
   libInfo: { t: 'Liberado em', cls: 'date', v: i => i.dataLiberacao, h: i => fmtBR(i.dataLiberacao) + (i.liberadoPor ? `<span class="sub">por ${esc(i.liberadoPor)}</span>` : '') },
@@ -1642,13 +2062,13 @@ const C = {
 };
 const VIEWS = {
   pendentes: {
-    cols: ['dataIncidente', 'dataEmail', 'fluig', 'local', 'responsavel', 'limite', 'dias', 'sit', 'observacao'],
+    cols: ['dataIncidente', 'dataEmail', 'fluig', 'local', 'responsavel', 'dias', 'sit', 'observacao'],
     sort: { key: 'sit', dir: 1 },
     actions: [['liberar', 'Liberar no Fluig', 'go'], ['correcao', 'Enviar para correção'], ['postergar', 'Postergar'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']],
     sits: ['atrasado', 'hoje', 'emdia', 'semdata'],
   },
   correcao: {
-    cols: ['dataIncidente', 'dataEmail', 'local', 'responsavel', 'dataCorrecao', 'motivoCorrecao', 'pedidos', 'sit', 'observacao'],
+    cols: ['dataIncidente', 'dataEmail', 'local', 'responsavel', 'dataCorrecao', 'motivoCorrecao', 'pedidos', 'sit'],
     sort: { key: 'dataCorrecao', dir: 1 },
     actions: [['devolutiva', 'Registrar devolutiva', 'go'], ['liberar', 'Liberar no Fluig'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']],
     sits: [],
@@ -1719,7 +2139,7 @@ function renderStageMonitor(){
   const c=$('alertCorrectionAge');
   c.classList.toggle('hidden',!correction.length);
   c.innerHTML=correction.length
-    ? `<span><b>📣 Pedir retorno:</b> ${correction.length===1?'1 incidente em correção precisa':correction.length+' incidentes em correção precisam'} de novo pedido de retorno (a cada 2 dias úteis). Depois de pedir, clique em “Pedi retorno”.</span><button class="btn" data-follow="correcao_2">Ver correções</button>`
+    ? `<span><b>Pedir retorno:</b> ${correction.length===1?'1 incidente em correção precisa':correction.length+' incidentes em correção precisam'} de novo pedido de retorno (a cada 2 dias úteis). Depois de pedir, clique em “Pedi retorno”.</span><button class="btn" data-follow="correcao_2">Ver correções</button>`
     : '';
 }
 /* ---------------- Filtros ---------------- */
@@ -1801,7 +2221,7 @@ function renderFilters() {
 
 /* Comentários, etiquetas e alertas: gravados na planilha (aba "Comentários e etiquetas")
    e compartilhados com todos que usam o app. O navegador guarda só uma cópia para abrir rápido. */
-const APP_VERSAO = '20261216-142710';
+const APP_VERSAO = '20261216-144859';
 const META_KEY = 'ci_aux_metadata_v1';
 let serverInfo = { carregado: false, versao: '', meta: false };
 const META_MIGRATED_KEY = 'ci_meta_migrated_v1';
@@ -1825,7 +2245,7 @@ function aplicarMetaOp(m, op) {
 function metaChange(id, op) {
   aplicarMetaOp(metaFor(id), op); saveAuxMeta(); render();
   if (MODE === 'local') return;
-  if (serverInfo.carregado && !serverInfo.meta) { toast('⚠ Salvo só neste computador: o script do Google implantado está desatualizado. Veja o aviso vermelho no topo.', true); return; }
+  if (serverInfo.carregado && !serverInfo.meta) { toast('Salvo só neste computador: o script do Google implantado está desatualizado. Veja o aviso vermelho no topo.', true); return; }
   return sendOp({ type: 'meta', key: 'meta_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), id, op });
 }
 /** Uma vez só: envia para a planilha o que estava guardado apenas neste navegador */
@@ -1855,7 +2275,7 @@ function localMetaHtml(inc){ const m=metaFor(inc.id); let h='';
   if(m.tag==='liberado_antecipado') h+='<span class="local-tag ready" title="Liberado antes dos 4 dias úteis">✓ Já liberado</span>';
   if(m.alert && !m.alertDone) h+=`<button type="button" class="row-alert" data-cmt="${esc(inc.id)}" title="Abrir comentários">● Retorno recebido · conferir</button>`;
   const n=(m.comments||[]).length;
-  if(n){ const ult=m.comments[n-1]; h+=`<button type="button" class="cmt-chip" data-cmt="${esc(inc.id)}" title="${esc((ult.author||'')+': '+ult.text)}">💬 ${n} · ${esc(String(ult.text).slice(0,38))}${String(ult.text).length>38?'…':''}</button>`; }
+  if(n){ const ult=m.comments[n-1]; h+=`<button type="button" class="cmt-chip" data-cmt="${esc(inc.id)}" title="${esc((ult.author||'')+': '+ult.text)}">${n} · ${esc(String(ult.text).slice(0,38))}${String(ult.text).length>38?'…':''}</button>`; }
   return h;
 }
 let commentTargetId=null;
@@ -2052,7 +2472,7 @@ function renderInsights() {
   <div class="ins-two">
     <section class="ins-box">
       <div class="ins-box-head"><h3>Mais antigos em aberto</h3><span class="ins-tot">dias úteis desde o incidente</span></div>
-      ${antigos.length ? `<div class="ins-old">${antigos.map(({ i, d }) => `<button type="button" class="ins-old-row" data-ins-open="${esc(i.id)}"><span class="ins-old-d ${d > 15 ? 'red' : d > 8 ? 'amber' : ''}">${d}</span><span class="ins-old-t"><b>${esc(i.local || '—')}</b> · ${esc(i.responsavel || '—')}<small>${fmtBR(i.dataIncidente)} • ${VIEW_LABEL[viewOf(i)]}</small></span><span class="ins-go">›</span></button>`).join('')}</div>` : '<div class="list-empty">Nenhum incidente em aberto. 🎉</div>'}
+      ${antigos.length ? `<div class="ins-old">${antigos.map(({ i, d }) => `<button type="button" class="ins-old-row" data-ins-open="${esc(i.id)}"><span class="ins-old-d ${d > 15 ? 'red' : d > 8 ? 'amber' : ''}">${d}</span><span class="ins-old-t"><b>${esc(i.local || '—')}</b> · ${esc(i.responsavel || '—')}<small>${fmtBR(i.dataIncidente)} • ${VIEW_LABEL[viewOf(i)]}</small></span><span class="ins-go">›</span></button>`).join('')}</div>` : '<div class="list-empty">Nenhum incidente em aberto. </div>'}
     </section>
     <section class="ins-box">
       <div class="ins-box-head"><h3>Quem fez ${R.label}</h3></div>
@@ -2127,10 +2547,10 @@ function render() {
 
   const al = $('alertPost');
   al.classList.toggle('hidden', !(tratar && state.view !== 'postergados'));
-  al.innerHTML = `<span>⏰ ${tratar === 1 ? 'Existe 1 pendência postergada' : `Existem ${tratar} pendências postergadas`} com a nova data prevista atingida.</span><button class="btn" data-goto="postergados">Ver postergados</button>`;
+  al.innerHTML = `<span>${tratar === 1 ? 'Existe 1 pendência postergada' : `Existem ${tratar} pendências postergadas`} com a nova data prevista atingida.</span><button class="btn" data-goto="postergados">Ver postergados</button>`;
   const ac = $('alertConf');
   ac.classList.toggle('hidden', !(nConf && state.view !== 'conferencia' && state.canEdit));
-  ac.innerHTML = `<span>🔍 ${nConf === 1 ? '1 liberação aguarda' : `${nConf} liberações aguardam`} a sua conferência para ser finalizada.</span><button class="btn" data-goto="conferencia">Conferir agora</button>`;
+  ac.innerHTML = `<span>${nConf === 1 ? '1 liberação aguarda' : `${nConf} liberações aguardam`} a sua conferência para ser finalizada.</span><button class="btn" data-goto="conferencia">Conferir agora</button>`;
 
   document.body.dataset.view = state.view;
   const todos = state.filters.follow === 'todos';
@@ -2179,12 +2599,12 @@ function render() {
   empty.classList.toggle('hidden', rows.length > 0);
   $('grid').classList.toggle('hidden', rows.length === 0);
   if (!rows.length) {
-    if (total) empty.innerHTML = `<span class="em-ico">🔎</span><strong>Nenhum registro com esses filtros</strong>Ajuste a pesquisa ou <button class="btn" data-clear style="margin-left:6px">limpe os filtros</button>`;
-    else if (isPend) empty.innerHTML = `<span class="em-ico">✅</span><strong>Nenhuma pendência</strong>Tudo liberado. Use “+ Novo incidente” para lançar o próximo ou importe sua planilha.`;
-    else if (state.view === 'correcao') empty.innerHTML = '<span class="em-ico">↩️</span><strong>Nada em correção</strong>Use “Enviar para correção” quando devolver um ocorrido e ficar aguardando a devolutiva.';
-    else if (state.view === 'conferencia') empty.innerHTML = '<span class="em-ico">🔍</span><strong>Nada para conferir</strong>Quando um incidente for liberado no Fluig, ele aparece aqui para a sua conferência.';
-    else if (state.view === 'postergados') empty.innerHTML = '<span class="em-ico">⏸</span><strong>Nenhum incidente postergado</strong>Use “Postergar” na aba Pendentes quando precisar adiar uma análise.';
-    else empty.innerHTML = '<span class="em-ico">📁</span><strong>Nenhum incidente finalizado ainda</strong>Depois de conferido, o registro é finalizado e fica guardado aqui.';
+    if (total) empty.innerHTML = `<span class="em-ico"></span><strong>Nenhum registro com esses filtros</strong>Ajuste a pesquisa ou <button class="btn" data-clear style="margin-left:6px">limpe os filtros</button>`;
+    else if (isPend) empty.innerHTML = `<span class="em-ico"></span><strong>Nenhuma pendência</strong>Tudo liberado. Use “+ Novo incidente” para lançar o próximo ou importe sua planilha.`;
+    else if (state.view === 'correcao') empty.innerHTML = '<span class="em-ico"></span><strong>Nada em correção</strong>Use “Enviar para correção” quando devolver um ocorrido e ficar aguardando a devolutiva.';
+    else if (state.view === 'conferencia') empty.innerHTML = '<span class="em-ico"></span><strong>Nada para conferir</strong>Quando um incidente for liberado no Fluig, ele aparece aqui para a sua conferência.';
+    else if (state.view === 'postergados') empty.innerHTML = '<span class="em-ico"></span><strong>Nenhum incidente postergado</strong>Use “Postergar” na aba Pendentes quando precisar adiar uma análise.';
+    else empty.innerHTML = '<span class="em-ico"></span><strong>Nenhum incidente finalizado ainda</strong>Depois de conferido, o registro é finalizado e fica guardado aqui.';
   }
 
   const d = parseISO(state.today);
@@ -2192,18 +2612,21 @@ function render() {
   $('storageInfo').textContent = MODE === 'local' ? 'Modo de teste: dados só neste navegador (configure CI_API_URL)' : 'Dados compartilhados na planilha Google • atualiza a cada 30 s e ao voltar para a tela';
   ['btnNew', 'btnImport', 'btnSettings'].forEach(id => $(id).classList.toggle('hidden', !state.canEdit));
   $('btnLock').classList.toggle('hidden', !state.pinRequired);
-  $('btnLock').innerHTML = state.canEdit ? '🔓 <span class="lbl">Sair da edição</span>' : '🔒 <span class="lbl">Entrar para editar</span>';
+  $('btnLock').innerHTML = state.canEdit ? '<span class="lbl">Sair da edição</span>' : '<span class="lbl">Entrar para editar</span>';
   $('modeInfo').classList.toggle('hidden', state.canEdit);
   // contadores que pedem providência piscam na barra lateral
   const nAtr = state.incidents.filter(i => viewOf(i) === 'pendentes' && ['atrasado', 'hoje'].includes(info(i).sit)).length;
   $('nPend').classList.toggle('urgent', nAtr > 0);
   $('nCorr').classList.toggle('urgent', state.incidents.some(correctionNeedsFollowup));
   document.querySelectorAll('#counters [data-sit="atrasado"], #counters [data-sit="hoje"]').forEach(el => el.classList.toggle('urgent', !el.classList.contains('zero')));
+  renderHero();
+  const tabIco = document.querySelector(`.tab[data-view="${state.view}"] .st-ico`);
+  $('stageIco').innerHTML = tabIco ? tabIco.innerHTML : '';
   const semMeta = MODE !== 'local' && serverInfo.carregado && !serverInfo.meta;
   const am = $('alertMeta');
   am.classList.toggle('hidden', !semMeta);
-  if (semMeta) am.innerHTML = `<span><b>⚠ Comentários e etiquetas NÃO estão sendo compartilhados.</b> O script do Google que respondeu (${esc(linkCurto())}) é uma versão antiga${serverInfo.versao ? ' (' + esc(serverInfo.versao) + ')' : ''}. O que for marcado fica só neste computador. No Apps Script: cole o Code.gs novo, salve e faça <b>Implantar › Gerenciar implantações › ✏️ › Nova versão</b>.</span><button class="btn" id="btnDiag">Testar conexão</button>`;
-  $('verInfo').textContent = `App ${APP_VERSAO}` + (MODE === 'local' ? '' : ` • Script ${serverInfo.versao || (serverInfo.carregado ? 'antigo' : '…')}` + (serverInfo.carregado ? (serverInfo.meta ? ' • 💬 comentários compartilhados' : ' • ⚠ comentários só neste computador') : ''));
+  if (semMeta) am.innerHTML = `<span><b>Comentários e etiquetas NÃO estão sendo compartilhados.</b> O script do Google que respondeu (${esc(linkCurto())}) é uma versão antiga${serverInfo.versao ? ' (' + esc(serverInfo.versao) + ')' : ''}. O que for marcado fica só neste computador. No Apps Script: cole o Code.gs novo, salve e faça <b>Implantar › Gerenciar implantações › › Nova versão</b>.</span><button class="btn" id="btnDiag">Testar conexão</button>`;
+  $('verInfo').textContent = `App ${APP_VERSAO}` + (MODE === 'local' ? '' : ` • Script ${serverInfo.versao || (serverInfo.carregado ? 'antigo' : '…')}` + (serverInfo.carregado ? (serverInfo.meta ? ' • comentários compartilhados' : ' • comentários só neste computador') : ''));
   syncNotices();
 }
 
@@ -2223,6 +2646,44 @@ async function checarVersaoPagina() {
     const m = t.match(/const APP_VERSAO = '([^']+)'/);
     if (m && m[1] !== APP_VERSAO) avisarNovaVersao();
   } catch (e) { /* sem internet: tenta depois */ }
+}
+
+/* ---------------- Saudação e resumo do dia ---------------- */
+function renderHero() {
+  const h = new Date().getHours();
+  const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const pend = state.incidents.filter(i => viewOf(i) === 'pendentes').map(i => info(i));
+  const n = k => pend.filter(x => x.sit === k).length;
+  const atr = n('atrasado'), hoje = n('hoje'), emdia = n('emdia'), esp = n('semdata');
+  const pedir = state.incidents.filter(correctionNeedsFollowup).length;
+  const conf = state.incidents.filter(i => i.status === 'conferencia').length;
+  const mes = state.today.slice(0, 7);
+  const doMes = state.incidents.filter(i => (i.dataIncidente || '').slice(0, 7) === mes);
+  const finMes = doMes.filter(i => i.status === 'liberado').length;
+  const pctMes = doMes.length ? Math.round((finMes / doMes.length) * 100) : 0;
+  const prox = pend.map((x, k) => ({ x, i: state.incidents.filter(i => viewOf(i) === 'pendentes')[k] }))
+    .filter(o => o.x.limite && o.x.limite >= state.today).sort((a, b) => a.x.limite.localeCompare(b.x.limite))[0];
+  const tarefas = [atr && `<b class="t-red">${atr}</b> atrasado${atr > 1 ? 's' : ''}`, hoje && `<b class="t-amber">${hoje}</b> vence${hoje > 1 ? 'm' : ''} hoje`,
+    pedir && `<b class="t-amber">${pedir}</b> pedido${pedir > 1 ? 's' : ''} de retorno`, conf && `<b class="t-blue">${conf}</b> para conferir`].filter(Boolean);
+  const frase = tarefas.length ? `Hoje você tem ${tarefas.join(', ').replace(/, ([^,]*)$/, ' e $1')}.` : 'Tudo em dia por aqui. Nenhuma providência urgente. ';
+  const card = (cls, ico, num, lbl, attr) => `<button type="button" class="hcard ${cls}${num ? '' : ' zero'}" ${attr}><span class="hc-ico">${ico}</span><span class="hc-n">${num}</span><span class="hc-l">${lbl}</span></button>`;
+  $('hero').innerHTML = `
+    <div class="hero-main">
+      <p class="hero-hi">${saud} </p>
+      <h2 class="hero-t">${frase}</h2>
+      <div class="hero-cards">
+        ${card('c-late', ICON.atrasado, atr, 'Atrasados', 'data-sitgo="atrasado"')}
+        ${card('c-today', ICON.hoje, hoje, 'Vencem hoje', 'data-sitgo="hoje"')}
+        ${card('c-ok', ICON.emdia, emdia, 'Em dia', 'data-sitgo="emdia"')}
+        ${card('c-wait', ICON.semdata, esp, 'Aguardando e-mail', 'data-sitgo="semdata"')}
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hring" style="--p:${pctMes}"><span><b>${pctMes}%</b><small>finalizados</small></span></div>
+      <div class="hero-side-t"><b>${fmtMes(mes)}</b><span>${finMes} de ${doMes.length} incidentes do mês concluídos</span>
+        ${prox ? `<button type="button" class="hero-next" data-open-inc="${esc(prox.i.id)}"><small>Próximo vencimento</small><b>${fmtBR(prox.x.limite)}</b> · ${esc(prox.i.local || '—')} · ${esc(nomeCurto(prox.i.responsavel || '—'))}</button>` : ''}
+      </div>
+    </div>`;
 }
 
 /** Troca de etapa/filtro com transição suave */
@@ -2270,17 +2731,17 @@ function syncNotices() {
   const pendInfo = state.incidents.filter(i => viewOf(i) === 'pendentes').map(i => [i, info(i)]);
   const atras = pendInfo.filter(([, x]) => x.sit === 'atrasado'), hoje = pendInfo.filter(([, x]) => x.sit === 'hoje');
   const urg = [];
-  if (atras.length) urg.push({ id: 'atrasados', cls: 'urgent', label: '🔴 Vencidos', urgent: true,
+  if (atras.length) urg.push({ id: 'atrasados', cls: 'urgent', label: 'Vencidos', urgent: true,
     html: `<span><b>${atras.length === 1 ? '1 incidente está ATRASADO' : atras.length + ' incidentes estão ATRASADOS'}</b> — prazo vencido sem liberação no Fluig: ${atras.slice(0, 3).map(([i]) => esc(i.local || '—') + ' · ' + esc((i.responsavel || '').split(' ')[0])).join(', ')}${atras.length > 3 ? '…' : ''}</span><button class="btn" data-sitgo="atrasado">Resolver agora</button>`,
     sig: 'atr|' + atras.map(([i]) => i.id).join(',') });
-  if (hoje.length) urg.push({ id: 'hoje', cls: 'today-n', label: '🟠 Vencem hoje', urgent: true,
+  if (hoje.length) urg.push({ id: 'hoje', cls: 'today-n', label: 'Vencem hoje', urgent: true,
     html: `<span><b>${hoje.length === 1 ? '1 incidente vence HOJE' : hoje.length + ' incidentes vencem HOJE'}</b> — último dia para liberar no Fluig.</span><button class="btn" data-sitgo="hoje">Ver</button>`,
     sig: 'hj|' + hoje.map(([i]) => i.id).join(',') });
   noticeList = urg.concat(noticeList);
   noticeList.forEach(x => { if (x.id === 'alertCorrectionAge' || x.id === 'alertNoAnalysis') x.urgent = true; });
   const retornos = state.incidents.filter(i => i.status !== 'liberado' && auxMeta[i.id] && auxMeta[i.id].alert && !auxMeta[i.id].alertDone);
   if (retornos.length) noticeList.push({ id: 'cmt', cls: 'cmt', label: 'Comentários',
-    html: `<span>💬 ${retornos.length === 1 ? '1 incidente tem' : retornos.length + ' incidentes têm'} retorno sinalizado para conferir.</span><button class="btn" data-follow="comentarios">Ver</button>`,
+    html: `<span>${retornos.length === 1 ? '1 incidente tem' : retornos.length + ' incidentes têm'} retorno sinalizado para conferir.</span><button class="btn" data-follow="comentarios">Ver</button>`,
     sig: 'cmt|' + retornos.map(i => i.id).join(',') });
   const n = noticeList.length;
   $('bellCount').textContent = n; $('bellCount').classList.toggle('hidden', !n);
@@ -2299,6 +2760,7 @@ function syncNotices() {
   noticeList.forEach((x, k) => {
     if (noticeSeen.has(x.sig)) return;
     if (x.urgent) urgentShown[x.id] = agora;
+    if (!x.urgent && x.id !== 'cmt') { noticeSeen.add(x.sig); return; }
     noticeSeen.add(x.sig); novos++;
     setTimeout(() => showNoticeToast(x), 120 + k * 260);
   });
@@ -2315,15 +2777,15 @@ function showNoticeToast(x) {
   el.innerHTML = `<span class="n-label">${x.label}</span>${x.html}<button type="button" class="n-close" aria-label="Fechar aviso">×</button>`;
   stack.appendChild(el);
   let timer = null;
-  const fade = () => {
+  const fade = rapido => {
     if (el.classList.contains('fade')) return;
-    el.classList.add('fade');
-    setTimeout(() => el.remove(), 1300);
+    el.classList.add('fade'); if (rapido) el.classList.add('fast');
+    setTimeout(() => el.remove(), rapido ? 260 : 650);
   };
   const arm = () => { clearTimeout(timer); timer = setTimeout(fade, x.urgent ? 25000 : 7000); };
   el.addEventListener('mouseenter', () => clearTimeout(timer));
   el.addEventListener('mouseleave', arm);
-  el.addEventListener('click', e => { if (e.target.closest('.n-close') || e.target.closest('[data-goto],[data-follow]')) fade(); });
+  el.addEventListener('click', e => { if (e.target.closest('.n-close') || e.target.closest('[data-goto],[data-follow],[data-sitgo]')) fade(true); });
   arm();
 }
 function toggleNoticePanel(force) {
@@ -2408,7 +2870,7 @@ function duplicadoFluig(fluig, id) {
 function checarFluigCampo(input, hint, id) {
   const d = duplicadoFluig(input.value, id);
   hint.classList.toggle('hidden', !d);
-  hint.innerHTML = d ? `⚠ Este nº já existe: <b>${esc(resumo(d))}</b> (${VIEW_LABEL[viewOf(d)]})` : '';
+  hint.innerHTML = d ? `Este nº já existe: <b>${esc(resumo(d))}</b> (${VIEW_LABEL[viewOf(d)]})` : '';
 }
 function askConfirm(titulo, msg, okLabel) {
   return new Promise(res => {
@@ -2685,7 +3147,7 @@ function updateExemplo() {
   state.settings = { prazoPadrao: Number($('sPrazo').value) || 4, contarDiaEnvio: $('sContarEnvio').checked };
   holidaySet = new Set(draftHolidays.map(h => h.data));
   const ex = '2026-09-28';
-  $('sExemplo').textContent = `Exemplo: e-mail enviado em 28/09/2026 (segunda) + ${state.settings.prazoPadrao} dias úteis → data limite ${fmtBR(calcLimite(ex, state.settings.prazoPadrao))}.`;
+  $('sExemplo').textContent = `Exemplo: e-mail enviado em 28/09/2026 (segunda) + ${state.settings.prazoPadrao} dias úteis data limite ${fmtBR(calcLimite(ex, state.settings.prazoPadrao))}.`;
   state.settings = keep; holidaySet = keepSet;
 }
 function easter(y) { // algoritmo de Meeus/Jones/Butcher
@@ -2869,7 +3331,7 @@ function updateImportPreview() {
   $('impSummary').innerHTML = `<b>${plural(out.length, 'registro será importado', 'registros serão importados')}</b> (${st('pendente')} pendentes, ${st('correcao')} em correção, ${st('postergado')} postergados, ${st('conferencia')} a conferir, ${st('liberado')} finalizados).` +
     (dup ? ` ${plural(dup, 'linha duplicada ignorada', 'linhas duplicadas ignoradas')}.` : '') +
     (vazias ? ` ${plural(vazias, 'linha sem dados ignorada', 'linhas sem dados ignoradas')}.` : '') +
-    (semEmail ? `<br>⚠ ${plural(semEmail, 'registro está', 'registros estão')} sem data de envio do e-mail — ficarão como “Aguardando e-mail” até você registrar o envio.` : '') +
+    (semEmail ? `<br>${plural(semEmail, 'registro está', 'registros estão')} sem data de envio do e-mail — ficarão como “Aguardando e-mail” até você registrar o envio.` : '') +
     '<br>Campos que não existem na planilha ficam em branco; nada é inventado. Data limite, dias e situação são recalculados pelo aplicativo.';
   $('impGo').disabled = !out.length;
   $('impGo').textContent = out.length ? `Importar ${out.length}` : 'Importar';
@@ -2979,7 +3441,7 @@ function setConn(ok) {
   if (ok) lastSync = new Date();
   const bar = $('alertConn');
   bar.classList.toggle('hidden', ok);
-  bar.innerHTML = '<span><b>⚠ Sem conexão com a planilha Google.</b> O que for lançado agora fica guardado neste computador e é enviado quando a conexão voltar, mas <b>ainda não aparece para as outras pessoas</b>.</span><button class="btn" id="btnDiag">Testar conexão</button>';
+  bar.innerHTML = '<span><b>Sem conexão com a planilha Google.</b> O que for lançado agora fica guardado neste computador e é enviado quando a conexão voltar, mas <b>ainda não aparece para as outras pessoas</b>.</span><button class="btn" id="btnDiag">Testar conexão</button>';
   const el = $('connInfo');
   el.className = ok ? 'conn ok' : 'conn bad';
   el.textContent = ok ? `● Conectado à planilha • atualizado às ${lastSync.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : '● Sem conexão com a planilha';
@@ -3006,14 +3468,14 @@ function linkCurto() {
 async function diagnose() {
   $('dgList').innerHTML = '<div class="list-empty">Testando…</div>';
   $('dlgDiag').showModal();
-  if (MODE === 'gas') { $('dgList').innerHTML = `<div class="diag ${serverInfo.meta ? 'ok' : 'bad'}">✅ Aberto pelo link do Google: a comunicação é direta com a planilha.<br>Versão do script: ${esc(serverInfo.versao || 'antiga')}<br>${serverInfo.meta ? '✅ Compartilha comentários e etiquetas' : '❌ Versão antiga: não compartilha comentários e etiquetas.'}</div>`; return; }
+  if (MODE === 'gas') { $('dgList').innerHTML = `<div class="diag ${serverInfo.meta ? 'ok' : 'bad'}">Aberto pelo link do Google: a comunicação é direta com a planilha.<br>Versão do script: ${esc(serverInfo.versao || 'antiga')}<br>${serverInfo.meta ? 'Compartilha comentários e etiquetas' : 'Versão antiga: não compartilha comentários e etiquetas.'}</div>`; return; }
   const out = [];
   for (const [k, url] of API_URLS.entries()) {
     const r = await pingUrl(url);
     const id = url.split('/s/')[1].slice(0, 14) + '…';
-    out.push(`<div class="diag ${r.ok ? 'ok' : 'bad'}"><b>${r.ok ? '✅' : '❌'} Link ${k + 1}</b> <code>${esc(id)}</code><br>` +
+    out.push(`<div class="diag ${r.ok ? 'ok' : 'bad'}"><b>${r.ok ? '' : ''} Link ${k + 1}</b> <code>${esc(id)}</code><br>` +
       (r.ok ? `Funcionando • planilha “${esc(r.d.planilha)}” • versão do script ${esc(r.d.versao)}<br>` +
-        ((r.d.recursos || []).includes('meta') ? '✅ Compartilha comentários e etiquetas' : '❌ <b>Versão antiga:</b> não compartilha comentários e etiquetas. Implante o Code.gs novo como Nova versão.') : esc(r.why)) + '</div>');
+        ((r.d.recursos || []).includes('meta') ? 'Compartilha comentários e etiquetas' : '<b>Versão antiga:</b> não compartilha comentários e etiquetas. Implante o Code.gs novo como Nova versão.') : esc(r.why)) + '</div>');
     $('dgList').innerHTML = out.join('');
   }
   if (!API_URLS.length) $('dgList').innerHTML = '<div class="list-empty">Nenhum link configurado no index.html (CI_API_URLS).</div>';
