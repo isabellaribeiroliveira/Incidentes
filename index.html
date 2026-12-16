@@ -1740,8 +1740,8 @@ body { background: #f4f7f6; }
   window.CI_EMPRESA = "Univale";
   window.CI_LOGO_URL = "";
   /* Links do App da Web do Google Apps Script. Pode ter mais de um: o primeiro que responder é usado. */
-  window.CI_S = [
-    "https://script.google.com/macros/s/AKfycbyLi7Pqq9V3kSq5uQYQvqSDnC551Xj6Cr8PnwXF6cTF8XLfdksCaOTYV0FTi6Ff0MSWEA/exec"
+  window.CI_API_URLS = [
+    "https://script.google.com/macros/s/AKfycbzHQbPLvut9fdhcl5JD3hgBBtd-2uwj_4EZyATQz6KNQCM64yYjZLn8oRdVpENmPSYRWg/exec"
   ];
 </script>
 <script>
@@ -2328,7 +2328,7 @@ function renderFilters() {
 
 /* Comentários, etiquetas e alertas: gravados na planilha (aba "Comentários e etiquetas")
    e compartilhados com todos que usam o app. O navegador guarda só uma cópia para abrir rápido. */
-const APP_VERSAO = '20261216-145959';
+const APP_VERSAO = '20261216-150728';
 const META_KEY = 'ci_aux_metadata_v1';
 let serverInfo = { carregado: false, versao: '', meta: false };
 const META_MIGRATED_KEY = 'ci_meta_migrated_v1';
@@ -2705,7 +2705,9 @@ function render() {
   const empty = $('empty');
   empty.classList.toggle('hidden', rows.length > 0);
   $('grid').classList.toggle('hidden', rows.length === 0);
-  if (!rows.length) {
+  if (!rows.length && MODE !== 'local' && state.planilha && !state.incidents.length) {
+    empty.innerHTML = `<strong>A planilha conectada está vazia</strong>O app está lendo a planilha <b>“${esc(state.planilha)}”</b>, que não tem nenhum registro.<br>Se os seus dados estão em outra planilha, preencha <b>PLANILHA_ID</b> no início do Code.gs com o código dela e implante uma nova versão.`;
+  } else if (!rows.length) {
     if (total) empty.innerHTML = `<span class="em-ico"></span><strong>Nenhum registro com esses filtros</strong>Ajuste a pesquisa ou <button class="btn" data-clear style="margin-left:6px">limpe os filtros</button>`;
     else if (isPend) empty.innerHTML = `<span class="em-ico"></span><strong>Nenhuma pendência</strong>Tudo liberado. Use “+ Novo incidente” para lançar o próximo ou importe sua planilha.`;
     else if (state.view === 'correcao') empty.innerHTML = '<span class="em-ico"></span><strong>Nada em correção</strong>Use “Enviar para correção” quando devolver um ocorrido e ficar aguardando a devolutiva.';
@@ -3586,6 +3588,7 @@ function applyData(d) {
     if (d && d.settings) state.settings = Object.assign({ prazoPadrao: 4, contarDiaEnvio: false }, d.settings);
     state.pinRequired = !!(d && d.pinRequired);
     state.confLock = !!(d && d.confLock);
+    state.planilha = (d && d.planilha) || '';
     if (MODE === 'gas' && d && d.appVersao && d.appVersao !== APP_VERSAO && performance.now() > 120000) avisarNovaVersao();
     if (!state.pinRequired) state.canEdit = true;
     else if (!state.pin) {
