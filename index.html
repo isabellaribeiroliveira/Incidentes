@@ -765,6 +765,99 @@ button.row-alert:hover { text-decoration: underline; }
 .cmt-alert .btn { height: 30px; }
 .notice-toast.cmt, .notice-panel .alert.cmt { background: #eef6ff; color: #1d4ed8; border-color: #cfe0fb; }
 .ver-info { color: var(--ink-3); }
+
+/* =====================================================================
+   v3 — providências piscando, filtros, código, nova versão, fluidez
+   ===================================================================== */
+@keyframes pulseRed { 0%,100% { box-shadow: 0 0 0 0 rgba(217,45,32,.55); } 70% { box-shadow: 0 0 0 8px rgba(217,45,32,0); } }
+@keyframes pulseAmber { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,.5); } 70% { box-shadow: 0 0 0 8px rgba(217,119,6,0); } }
+@keyframes blinkSoft { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes rowFlash { 0%,100% { background-color: color-mix(in srgb, #d92d20 4%, #fff); } 50% { background-color: color-mix(in srgb, #d92d20 13%, #fff); } }
+
+/* Linhas que precisam de providência */
+.grid tr.s-atrasado td { animation: rowFlash 2.4s ease-in-out infinite; }
+.grid tr.s-atrasado .pill.atrasado, .grid tr.s-pedir .pill.pedir { animation: pulseRed 1.8s infinite; }
+.grid tr.s-hoje .pill.hoje { animation: pulseAmber 1.8s infinite; }
+.pill.pedir { --pc: #b42318; --pbg: #fdecec; }
+.grid tr.s-pedir { --row: #d97706; }
+.row-alert.blink, .sub.due { animation: blinkSoft 1.4s ease-in-out infinite; color: #b42318 !important; font-weight: 700; }
+.sb-nav .tab .tab-n.urgent { background: #d92d20 !important; color: #fff !important; animation: pulseRed 1.8s infinite; }
+.sb-sub .chip.urgent .chip-ico { animation: pulseRed 1.8s infinite; }
+.sb-sub .chip.late.urgent .chip-n { color: #d92d20; }
+
+/* Sino e avisos urgentes */
+.bell.urgent { color: #d92d20; }
+.bell.urgent svg { animation: ring 1.1s ease 0s infinite; animation-delay: 2s; }
+.bell.urgent .bell-n { animation: pulseRed 1.6s infinite; }
+.notice-toast.urgent-toast, .notice-panel .alert.urgent-toast { border-width: 2px; box-shadow: 0 14px 34px rgba(180, 35, 24, .22); }
+.notice-toast.urgent, .notice-panel .alert.urgent { background: #fff1f0; color: #9b1c13; border-color: #f2a39b; }
+.notice-toast.today-n, .notice-panel .alert.today-n { background: #fff6e8; color: #8a4b05; border-color: #f3c98b; }
+.notice-toast.urgent-toast .n-label { opacity: 1; }
+.notice-toast.urgent-toast::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: currentColor; animation: blinkSoft 1.2s infinite; }
+
+/* Botão atualizar */
+.icon-btn.refresh svg { transition: transform .5s var(--ease); }
+.icon-btn.refresh:hover svg { transform: rotate(90deg); }
+.icon-btn.refresh.spin svg { animation: spin .8s linear infinite; }
+
+/* Barra de nova versão */
+.upd-bar { position: sticky; top: var(--top-h); z-index: 59; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 10px 16px; background: linear-gradient(90deg, #087f7b, #12bdb5); color: #fff; font-size: 13.5px; animation: slideDown .4s var(--ease); }
+.upd-bar .btn { background: #fff; color: #087f7b; border-color: #fff; font-weight: 700; height: 32px; }
+@keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Nº do Fluig no início + duplicidade */
+.fluig-top input { font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+.dup-hint { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: #fdecec; color: #b42318; font-size: 12.5px; animation: popIn .2s var(--ease); }
+
+/* Filtros */
+.filters { display: block !important; padding: 14px 16px; background: linear-gradient(180deg, #f7fbfb, #fff); border-bottom: 1px solid #e1ecea; }
+.filters.hidden { display: none !important; }
+.flt-quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+.flt-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #7a9592; margin-right: 4px; }
+.qchip { height: 32px; padding: 0 12px; border-radius: 20px; border: 1px solid #d5e3e2; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: #35605d; cursor: pointer; transition: all .18s var(--ease); }
+.qchip:hover { border-color: #12bdb5; background: #effaf9; transform: translateY(-1px); }
+.qchip.on { background: #087f7b; border-color: #087f7b; color: #fff; }
+.qchip.red.on { background: #d92d20; border-color: #d92d20; }
+.qchip.amber.on { background: #d97706; border-color: #d97706; }
+.flt-groups { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 12px; }
+.flt-group { border: 1px solid #e1ecea; border-radius: 12px; padding: 10px 12px 12px; margin: 0; background: #fff; display: grid; gap: 8px; }
+.flt-group legend { padding: 0 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #087f7b; }
+.flt-group:nth-child(2) { grid-template-columns: 1fr 1fr; }
+.flt-group:nth-child(2) > div:last-child { grid-column: 1 / -1; }
+.flt-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.flt-foot #fltCount { margin-right: auto; font-size: 12.5px; color: #5f7774; font-weight: 600; }
+.flt-active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #e1ecea; background: #fbfdfd; animation: popIn .2s var(--ease); }
+.fchip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 11px; border-radius: 16px; border: 1px solid #bfe4e0; background: #e8f7f5; color: #0b5f5b; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background .15s; }
+.fchip span { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,127,123,.15); font-size: 13px; }
+.fchip:hover { background: #d4f1ed; }
+.fchip:hover span { background: #d92d20; color: #fff; }
+.fcount { margin-left: auto; font-size: 12.5px; color: #5f7774; font-weight: 700; }
+@media (max-width: 900px) { .flt-groups { grid-template-columns: 1fr; } }
+
+/* Fluidez: transições suaves e resposta ao toque */
+html { scroll-behavior: smooth; }
+.btn, .act, .icon-btn, .chip, .tab, .qchip, .fchip { -webkit-tap-highlight-color: transparent; }
+.btn:active, .act:active, .icon-btn:active, .qchip:active, .fchip:active { transform: scale(.97); }
+.btn, .act { transition: background .18s var(--ease), border-color .18s, transform .12s, box-shadow .18s; }
+.grid tbody tr { transition: background-color .2s ease; }
+.sheet-scroll { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .26s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+.panel { view-transition-name: painel; }
+::view-transition-old(painel) { animation: .18s ease both vtOut; }
+::view-transition-new(painel) { animation: .3s cubic-bezier(.2,.8,.2,1) both vtIn; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .grid tr.s-atrasado td, .pill, .row-alert.blink, .sub.due, .tab-n.urgent, .bell.urgent svg, .bell-n, .chip-ico, .notice-toast::before { animation: none !important; }
+}
+.grid td[data-label="Pedidos de retorno"] { white-space: nowrap; }
+/* Acumulado por mês */
+.m-of { font-size: 12px; font-weight: 600; color: #6b8583; margin-left: 4px; }
+.month-chip b { font-weight: 800; }
+.mc-split { margin-left: 6px; padding-left: 6px; border-left: 1px solid #cfe3e1; font-size: 10.5px; font-weight: 600; opacity: .8; }
+.etapa-tag { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: #eef2f4; color: #4b6563; }
+.et-pendentes { background: #e2f8f6; color: #087f7b; } .et-correcao { background: #fff4e0; color: #b45309; } .et-postergados { background: #f1ebfe; color: #6d28d9; }
+.et-conferencia { background: #e2f6fa; color: #0e7490; } .et-liberados { background: #e6f5ec; color: #15803d; }
 </style>
 </head>
 <body>
@@ -787,6 +880,7 @@ button.row-alert:hover { text-decoration: underline; }
       <button class="btn glass" id="btnSettings" title="Feriados e configurações">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span class="lbl">Feriados</span></button>
       <button class="btn glass hidden" id="btnLock" title="Senha de edição">🔒 <span class="lbl">Entrar para editar</span></button>
+      <button class="icon-btn refresh" id="btnRefresh" type="button" title="Atualizar dados agora" aria-label="Atualizar dados"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
       <button class="icon-btn bell" id="btnBell" type="button" title="Notificações" aria-haspopup="true" aria-expanded="false" aria-controls="noticePanel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-n hidden" id="bellCount">0</span></button>
     </div>
   </div>
@@ -796,6 +890,7 @@ button.row-alert:hover { text-decoration: underline; }
   </div>
 </header>
 
+<div class="upd-bar hidden" id="updBar" role="alert"><span>✨ <b>Nova versão do Controle de Incidentes disponível.</b> Recarregue para usar as melhorias.</span><button type="button" class="btn" id="updReload">Recarregar agora</button></div>
 <div class="notification-stack" id="notificationStack" aria-live="polite"></div>
 <div class="sb-backdrop" id="sbBackdrop"></div>
 
@@ -848,21 +943,42 @@ button.row-alert:hover { text-decoration: underline; }
     </div>
 
     <section class="stage-monitor" id="stageMonitor" aria-label="Acompanhamento de prazos">
-      <div class="monitor-card"><div class="m-label">Pendências por mês do incidente</div><div class="m-value" id="monthlyOpenTotal">0</div><div class="m-note">Incidentes ainda não finalizados, agrupados pelo mês em que aconteceram</div><div class="monitor-months" id="monthlyOpenList"></div></div>
+      <div class="monitor-card"><div class="m-label">Acumulado por mês do incidente</div><div class="m-value" id="monthlyOpenTotal">0</div><div class="m-note">Todas as etapas, inclusive finalizados. Clique num mês para ver a lista completa</div><div class="monitor-months" id="monthlyOpenList"></div></div>
       <div class="monitor-card danger clickable" id="cardNoAnalysis" data-follow="sem_analise" role="button" tabindex="0" title="Clique para ver esses incidentes na tabela"><div class="m-label">Sem análise há mais de 4 dias úteis <span class="m-go">Ver ›</span></div><div class="m-value" id="noAnalysisCount">0</div><div class="m-note">A partir da data do incidente, sem envio de e-mail registrado</div><div class="monitor-months" id="noAnalysisList"></div></div>
-      <div class="monitor-card warning clickable" id="cardCorrection" data-follow="correcao_2" role="button" tabindex="0" title="Clique para ver esses incidentes na tabela"><div class="m-label">Em correção há 2 dias úteis ou mais <span class="m-go">Ver ›</span></div><div class="m-value" id="correctionAgeCount">0</div><div class="m-note">Sinal de acompanhamento para cobrar a devolutiva</div><div class="monitor-months" id="correctionAgeList"></div></div>
+      <div class="monitor-card warning clickable" id="cardCorrection" data-follow="correcao_2" role="button" tabindex="0" title="Clique para ver esses incidentes na tabela"><div class="m-label">Em correção · pedir retorno <span class="m-go">Ver ›</span></div><div class="m-value" id="correctionAgeCount">0</div><div class="m-note">Pedir retorno a cada 2 dias úteis até a devolutiva</div><div class="monitor-months" id="correctionAgeList"></div></div>
     </section>
     <div class="filters hidden" id="filters">
-      <div><label for="fMesBase">Mês pela data</label>
-        <select id="fMesBase"><option value="dataIncidente">do incidente</option><option value="dataEmail">de envio do e-mail</option></select></div>
-      <div><label for="fMes">Mês</label><select id="fMes"></select></div>
-      <div><label for="fLocal">Local/Filial</label><select id="fLocal"></select></div>
-      <div><label for="fResp">Responsável</label><select id="fResp"></select></div>
-      <div><label for="fTipo">Tipo de incidente</label><select id="fTipo"></select></div>
-      <div><label for="fSit">Situação</label><select id="fSit"></select></div>
-      <div><label for="fFollow">Acompanhamento</label><select id="fFollow"><option value="">Todos</option><option value="sem_analise">Sem análise há mais de 4 dias úteis</option><option value="correcao_2">Em correção há 2+ dias úteis</option><option value="abertos">Todos em aberto (todas as etapas)</option><option value="comentarios">Com retorno sinalizado para conferir</option></select></div>
-      <div class="filters-end"><button class="btn ghost" id="btnClearFilters">Limpar filtros</button></div>
+      <div class="flt-quick">
+        <span class="flt-title">Atalhos</span>
+        <button type="button" class="qchip" data-quick="mes_atual">📅 Este mês</button>
+        <button type="button" class="qchip" data-quick="mes_passado">📅 Mês passado</button>
+        <button type="button" class="qchip red" data-quick="atrasado">🔴 Atrasados</button>
+        <button type="button" class="qchip amber" data-quick="hoje">🟠 Vencem hoje</button>
+        <button type="button" class="qchip" data-quick="sem_analise">⏳ Sem análise +4 dias</button>
+        <button type="button" class="qchip" data-quick="correcao_2">📣 Pedir retorno</button>
+        <button type="button" class="qchip" data-quick="comentarios">💬 Retorno sinalizado</button>
+        <button type="button" class="qchip" data-quick="abertos">📂 Tudo em aberto</button>
+        <button type="button" class="qchip" data-quick="todos">📊 Acumulado do mês</button>
+      </div>
+      <div class="flt-groups">
+        <fieldset class="flt-group"><legend>Período</legend>
+          <div><label for="fMesBase">Contar o mês pela data</label>
+            <select id="fMesBase"><option value="dataIncidente">do incidente</option><option value="dataEmail">de envio do e-mail</option></select></div>
+          <div><label for="fMes">Mês</label><select id="fMes"></select></div>
+        </fieldset>
+        <fieldset class="flt-group"><legend>Onde e quem</legend>
+          <div><label for="fLocal">Local/Filial</label><select id="fLocal"></select></div>
+          <div><label for="fResp">Responsável</label><select id="fResp"></select></div>
+          <div><label for="fTipo">Tipo de incidente</label><select id="fTipo"></select></div>
+        </fieldset>
+        <fieldset class="flt-group"><legend>Situação</legend>
+          <div><label for="fSit">Situação do prazo</label><select id="fSit"></select></div>
+          <div><label for="fFollow">Acompanhamento</label><select id="fFollow"><option value="">Todos</option><option value="sem_analise">Sem análise há mais de 4 dias úteis</option><option value="correcao_2">Correção: pedir retorno</option><option value="todos">Acumulado: todas as etapas, inclusive finalizados</option><option value="abertos">Todos em aberto (todas as etapas)</option><option value="comentarios">Com retorno sinalizado para conferir</option></select></div>
+        </fieldset>
+      </div>
+      <div class="flt-foot"><span id="fltCount"></span><button class="btn ghost" id="btnClearFilters">Limpar filtros</button><button class="btn primary" type="button" id="btnFiltersClose">Ver resultados</button></div>
     </div>
+    <div class="flt-active hidden" id="fltActive"></div>
 
     <div class="sheet-scroll">
       <table class="grid" id="grid"><thead></thead><tbody></tbody></table>
@@ -882,6 +998,7 @@ button.row-alert:hover { text-decoration: underline; }
     <div class="dlg-head"><h2 id="incTitle">Novo incidente</h2><p>O prazo de dias úteis conta a partir da data de envio do e-mail.</p></div>
     <div class="dlg-body">
       <div class="form-grid">
+        <div class="field full fluig-top"><label for="iFluig">Nº do Fluig</label><input id="iFluig" autocomplete="off" inputmode="numeric" placeholder="Informe o nº para evitar lançamento duplicado"><div class="dup-hint hidden" id="iFluigDup"></div></div>
         <div class="field"><label class="req" for="iDataInc">Data do incidente</label><input type="date" id="iDataInc"><div class="hint">Apenas registro histórico.</div></div>
         <div class="field"><label for="iDataEmail">Data de envio do e-mail</label><input type="date" id="iDataEmail"><div class="hint">Deixe em branco se ainda não enviou.</div>
           <label class="check hidden" id="iEmailUnlockWrap" style="margin-top:6px"><input type="checkbox" id="iEmailUnlock"> Alterar data de envio do e-mail</label></div>
@@ -896,7 +1013,6 @@ button.row-alert:hover { text-decoration: underline; }
 
         <fieldset class="extra hidden" id="iLibSet"><legend>Liberação no Fluig</legend>
           <div class="field"><label class="req" for="iLibData">Data da liberação</label><input type="date" id="iLibData"></div>
-          <div class="field"><label for="iFluig">Nº/código do Fluig</label><input id="iFluig"></div>
           <div class="field"><label for="iLibPor">Liberado por</label><input id="iLibPor" autocomplete="off"></div>
           <div class="field"><label for="iLibObs">Observação da liberação</label><input id="iLibObs"></div>
         </fieldset>
@@ -928,7 +1044,7 @@ button.row-alert:hover { text-decoration: underline; }
     <div class="dlg-head"><h2>Liberar no Fluig</h2><p id="libResumo"></p></div>
     <div class="dlg-body"><div class="form-grid">
       <div class="field"><label class="req" for="lData">Data da liberação</label><input type="date" id="lData"></div>
-      <div class="field"><label for="lFluig">Nº/código do Fluig</label><input id="lFluig"></div>
+      <div class="field"><label for="lFluig">Nº/código do Fluig</label><input id="lFluig" autocomplete="off"><div class="dup-hint hidden" id="lFluigDup"></div></div>
       <div class="field full"><label for="lPor">Liberado por</label><input id="lPor" autocomplete="off" placeholder="Quem fez a liberação no Fluig"></div>
       <div class="field full"><label for="lObs">Observação</label><textarea id="lObs" rows="2"></textarea></div>
       <div class="calc-box"><span>Depois de liberado, o incidente vai para <b>A conferir</b> e só é finalizado após a conferência.</span></div>
@@ -1024,7 +1140,7 @@ button.row-alert:hover { text-decoration: underline; }
 <!-- ===== Teste de conexão ===== -->
 <dialog id="dlgDiag" class="small">
   <div class="dlg">
-    <div class="dlg-head"><h2>Teste de conexão</h2><p>Verifica cada link do  Apps Script configurado no app.</p></div>
+    <div class="dlg-head"><h2>Teste de conexão</h2><p>Verifica cada link do Google Apps Script configurado no app.</p></div>
     <div class="dlg-body"><div id="dgList"></div>
       <div class="note">Se todos derem ❌: no Apps Script, confira se o Code.gs está colado e salvo e faça <b>Implantar › Gerenciar implantações › ✏️ › Nova versão › Implantar</b>, com acesso “Qualquer pessoa” e executar como “Eu”.</div></div>
     <div class="dlg-foot"><button type="button" class="btn" data-close>Fechar</button><button type="button" class="btn primary" id="btnDiag2">Testar de novo</button></div>
@@ -1107,9 +1223,19 @@ button.row-alert:hover { text-decoration: underline; }
 </dialog>
 
 <!-- Recursos locais de acompanhamento: não alteram o fluxo nem o backend -->
+<dialog id="dlgCode" class="small">
+  <form class="dlg" id="formCode" novalidate autocomplete="off">
+    <div class="dlg-head"><h2>🔒 Código de conferência</h2><p>Necessário para <b id="codeAcao">alterar</b>. O código é pedido toda vez e não fica salvo.</p></div>
+    <div class="dlg-body">
+      <div class="field"><label for="codeInput">Código</label><input type="password" id="codeInput" name="ci-code-nosave" autocomplete="new-password" inputmode="numeric"></div>
+      <div class="dup-hint hidden" id="codeErr">Código incorreto. Tente novamente.</div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn primary" id="codeOk">Confirmar</button></div>
+  </form>
+</dialog>
 <dialog id="dlgComments" class="wide"><div class="dlg">
   <div class="dlg-head"><h2>Histórico de comentários</h2><p id="commentSummary"></p></div>
-  <div class="dlg-body"><div class="cmt-shared">👥 Os comentários e etiquetas ficam salvos na planilha e aparecem para todos que usam o app.</div><div class="form-grid" style="margin-bottom:10px"><div class="field"><label class="req" for="commentAuthor">Seu nome</label><input id="commentAuthor" autocomplete="name" placeholder="Ex.: Lara"></div><div class="field"><label for="commentKind">Tipo de registro</label><select id="commentKind"><option value="Comentário / retorno">Comentário / retorno</option><option value="Reenvio / cobrança">Reenvio / cobrança</option><option value="Providência do aprendiz">Providência do aprendiz</option></select></div></div><div class="field" style="margin-top:10px"><label for="commentText">Descrição</label><textarea id="commentText" rows="3" placeholder="Registre a devolutiva, observação ou providência..."></textarea></div>
+  <div class="dlg-body"><div class="cmt-shared">👥 Os comentários e etiquetas ficam salvos na planilha e aparecem para todos que usam o app.</div><div class="form-grid" style="margin-bottom:10px"><div class="field"><label class="req" for="commentAuthor">Seu nome</label><input id="commentAuthor" autocomplete="off" placeholder="Ex.: Lara"></div><div class="field"><label for="commentKind">Tipo de registro</label><select id="commentKind"><option value="Comentário / retorno">Comentário / retorno</option><option value="Reenvio / cobrança">Reenvio / cobrança</option><option value="Providência do aprendiz">Providência do aprendiz</option></select></div></div><div class="field" style="margin-top:10px"><label for="commentText">Descrição</label><textarea id="commentText" rows="3" placeholder="Registre a devolutiva, observação ou providência..."></textarea></div>
     <div class="row-inline" style="margin-top:8px"><label class="check"><input type="checkbox" id="commentAlert"> Sinalizar para a outra pessoa conferir (aparece no sino e na linha)</label><span class="foot-gap"></span><button class="btn primary" id="commentSave" type="button">Registrar comentário</button></div>
     <div class="section-title">Registros anteriores</div><div class="list" id="commentList"></div>
   </div><div class="dlg-foot"><button class="btn" type="button" data-close>Fechar</button></div>
@@ -1131,7 +1257,7 @@ button.row-alert:hover { text-decoration: underline; }
   window.CI_LOGO_URL = "";
   /* Links do App da Web do Google Apps Script. Pode ter mais de um: o primeiro que responder é usado. */
   window.CI_API_URLS = [
-    "https://script.google.com/macros/s/AKfycbyMJGXK67YjarIq1s_bnFKIy2NHZd_xjSGjSWLyPNkPOVPMc8oqjSgAFvKo3txLCKIzCw/exec"
+    "https://script.google.com/macros/s/AKfycbzHQbPLvut9fdhcl5JD3hgBBtd-2uwj_4EZyATQz6KNQCM64yYjZLn8oRdVpENmPSYRWg/exec"
   ];
 </script>
 <script>
@@ -1232,8 +1358,9 @@ const ls = {
 const Store = MODE !== 'local' ? {
   load: () => remote('apiLoad'),
   checkPin: pin => remote('apiCheckPin', pin),
-  saveIncident: inc => remote('apiSaveIncident', inc, state.pin),
-  deleteIncident: id => remote('apiDeleteIncident', id, state.pin),
+  saveIncident: (inc, code) => remote('apiSaveIncident', inc, state.pin, code || ''),
+  deleteIncident: (id, info, code) => remote('apiDeleteIncident', id, state.pin, info, code || ''),
+  checkConf: code => remote('apiCheckConf', code),
   importIncidents: list => remote('apiImport', list, state.pin),
   saveHolidays: list => remote('apiSaveHolidays', list, state.pin),
   saveSettings: s => remote('apiSaveSettings', s, state.pin),
@@ -1246,7 +1373,8 @@ const Store = MODE !== 'local' ? {
     if (i >= 0) list[i] = inc; else list.push(inc);
     ls.set('ci_incidents', list); return inc;
   },
-  deleteIncident: async id => { ls.set('ci_incidents', ls.get('ci_incidents', []).filter(x => x.id !== id)); return true; },
+  deleteIncident: async (id, info) => { ls.set('ci_incidents', ls.get('ci_incidents', []).filter(x => x.id !== id)); const lg = ls.get('ci_log_exclusoes', []); lg.push({ id, info }); ls.set('ci_log_exclusoes', lg.slice(-500)); return true; },
+  checkConf: async () => true,
   importIncidents: async arr => { ls.set('ci_incidents', ls.get('ci_incidents', []).concat(arr)); return arr.length; },
   saveHolidays: async list => { ls.set('ci_holidays', list); return true; },
   saveSettings: async s => { ls.set('ci_settings', s); return true; },
@@ -1271,6 +1399,18 @@ const ss = {
   del(k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignora */ } },
 };
 
+/* ---------------- Identificação do computador (log de exclusões) ---------------- */
+function deviceInfo() {
+  let id = '';
+  try { id = localStorage.getItem('ci_device_id'); if (!id) { id = 'PC-' + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem('ci_device_id', id); } } catch (e) { id = 'sem-id'; }
+  const ua = navigator.userAgent || '';
+  const so = /Windows NT 10/.test(ua) ? 'Windows 10/11' : /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Mac OS/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Outro';
+  const nav = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Navegador';
+  const ver = (ua.match(/(?:Edg|OPR|Chrome|Firefox|Version)\/(\d+)/) || [])[1] || '';
+  return { id, descricao: `${so} • ${nav} ${ver}`.trim(), tela: `${screen.width}x${screen.height}`, idioma: navigator.language || '',
+    fuso: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), agente: ua.slice(0, 300), quando: new Date().toISOString() };
+}
+
 /* ---------------- Fila de envio (nada se perde se a conexão falhar) ---------------- */
 const OUT_KEY = 'ci_outbox_v1';
 let outbox = (() => { try { return JSON.parse(localStorage.getItem(OUT_KEY)) || []; } catch (e) { return []; } })();
@@ -1284,7 +1424,7 @@ function updatePending() {
   el.textContent = outbox.length === 1 ? '⏳ 1 alteração aguardando envio' : `⏳ ${outbox.length} alterações aguardando envio`;
 }
 function queueOp(op) { outbox = outbox.filter(o => opId(o) !== opId(op)); outbox.push(op); saveOutbox(); }
-const runOp = op => (op.type === 'save' ? Store.saveIncident(op.inc) : op.type === 'meta' ? Store.metaOp(op.id, op.op) : Store.deleteIncident(op.id));
+const runOp = op => (op.type === 'save' ? Store.saveIncident(op.inc, op.code) : op.type === 'meta' ? Store.metaOp(op.id, op.op) : Store.deleteIncident(op.id, op.info, op.code));
 /** Reaplica na tela o que ainda não chegou na planilha */
 function applyOutbox() {
   outbox.forEach(op => {
@@ -1356,13 +1496,14 @@ const SIT = {
   hoje: { label: 'Liberar hoje', icon: '🟠' },
   emdia: { label: 'Em dia', icon: '🟢' },
   semdata: { label: 'Aguardando e-mail', icon: '✉️' },
+  pedir: { label: 'Pedir retorno', icon: '📣' },
   postergado: { label: 'Postergado', icon: '⏸' },
   tratar: { label: 'Tratar postergado', icon: '⏰' },
   correcao: { label: 'Em correção', icon: '↩️' },
   conferir: { label: 'A conferir', icon: '🔍' },
   liberado: { label: 'Finalizado', icon: '✅' },
 };
-const SIT_ORDER = { atrasado: 0, tratar: 0, hoje: 1, emdia: 2, semdata: 3, correcao: 4, conferir: 4, postergado: 4, liberado: 5 };
+const SIT_ORDER = { pedir: 0, atrasado: 0, tratar: 0, hoje: 1, emdia: 2, semdata: 3, correcao: 4, conferir: 4, postergado: 4, liberado: 5 };
 const STATUS_LABEL = { pendente: 'Pendente', correcao: 'Em correção', postergado: 'Postergado', conferencia: 'A conferir', liberado: 'Finalizado' };
 const VIEW_OF_STATUS = { pendente: 'pendentes', correcao: 'correcao', postergado: 'postergados', conferencia: 'conferencia', liberado: 'liberados' };
 const VIEW_LABEL = { pendentes: 'Pendentes', correcao: 'Em correção', postergados: 'Postergados', conferencia: 'A conferir', liberados: 'Finalizados' };
@@ -1401,6 +1542,8 @@ function infoRaw(inc) {
     const d = inc.dataCorrecao ? businessBetween(inc.dataCorrecao, t) : 0;
     r.diasCorr = d;
     r.sub = inc.dataCorrecao ? (d ? `aguardando há ${plural(d, 'dia útil', 'dias úteis')}` : 'enviado hoje') : '';
+    const prox = proximoPedido(inc);
+    if (prox && prox <= t) { r.sit = 'pedir'; r.sub = prox < t ? `pedir retorno • venceu ${fmtBR(prox)}` : 'pedir retorno hoje'; }
     return r;
   }
   if (inc.status === 'postergado') {
@@ -1420,6 +1563,12 @@ function actionsFor(inc) {
   const v = VIEW_OF_STATUS[inc.status] || 'pendentes';
   if (v === 'pendentes' && !inc.dataEmail)
     return [['email', 'Registrar e-mail', 'go'], ['correcao', 'Enviar para correção'], ['postergar', 'Postergar'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']];
+  if (v === 'correcao') {
+    const pedir = correctionNeedsFollowup(inc);
+    return [pedir ? ['pedir', '📣 Pedi retorno', 'go'] : ['devolutiva', 'Registrar devolutiva', 'go'],
+      pedir ? ['devolutiva', 'Registrar devolutiva'] : ['pedir', 'Registrar pedido de retorno'],
+      ['liberar', 'Liberar no Fluig'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']];
+  }
   return VIEWS[v].actions;
 }
 function actionsHtml(inc) {
@@ -1471,7 +1620,14 @@ const C = {
   dataPost: { t: 'Postergado em', cls: 'date', v: i => i.dataPost, h: i => fmtBR(i.dataPost) },
   novaData: { t: 'Nova data', cls: 'date', v: i => i.novaData, h: i => `<b>${fmtBR(i.novaData)}</b>` },
   dataLiberacao: { t: 'Liberado em', cls: 'date', v: i => i.dataLiberacao, h: i => fmtBR(i.dataLiberacao) },
-  fluig: { t: 'Nº Fluig', v: i => norm(i.fluig), h: i => esc(i.fluig) || '—' },
+  etapa: { t: 'Etapa', v: i => ['pendentes', 'correcao', 'postergados', 'conferencia', 'liberados'].indexOf(viewOf(i)), h: i => `<span class="etapa-tag et-${viewOf(i)}">${VIEW_LABEL[viewOf(i)]}</span>` },
+  fluig: { t: 'Nº Fluig', cls: 'strong', v: i => norm(i.fluig), h: i => esc(i.fluig) || '<span class="dim">—</span>' },
+  pedidos: { t: 'Pedidos de retorno', v: i => pedidosDe(i).length, h: i => {
+    const p = pedidosDe(i), prox = proximoPedido(i);
+    const venc = prox && prox <= state.today;
+    return `<b>${p.length ? plural(p.length, 'pedido', 'pedidos') : 'Nenhum pedido'}</b>` +
+      (p.length ? `<span class="sub">último ${fmtBR(p[p.length - 1])}</span>` : '') +
+      (prox ? `<span class="sub ${venc ? 'due' : ''}">${venc ? '📣 pedir ' + (prox < state.today ? 'desde ' + fmtBR(prox) : 'hoje') : 'próximo ' + fmtBR(prox)}</span>` : ''); } },
   diasLib: { t: 'Dias até liberar', cls: 'num', v: (i, x) => x.dias, h: (i, x) => (i.dataEmail && i.dataLiberacao ? x.dias : '—') },
   noPrazo: { t: 'Situação', cls: 'wide', v: (i, x) => (x.noPrazo ? 0 : 1), h: (i, x) => pill('liberado', x.sub) },
   libInfo: { t: 'Liberado em', cls: 'date', v: i => i.dataLiberacao, h: i => fmtBR(i.dataLiberacao) + (i.liberadoPor ? `<span class="sub">por ${esc(i.liberadoPor)}</span>` : '') },
@@ -1486,13 +1642,13 @@ const C = {
 };
 const VIEWS = {
   pendentes: {
-    cols: ['dataIncidente', 'dataEmail', 'local', 'responsavel', 'limite', 'dias', 'sit', 'observacao'],
+    cols: ['dataIncidente', 'dataEmail', 'fluig', 'local', 'responsavel', 'limite', 'dias', 'sit', 'observacao'],
     sort: { key: 'sit', dir: 1 },
     actions: [['liberar', 'Liberar no Fluig', 'go'], ['correcao', 'Enviar para correção'], ['postergar', 'Postergar'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']],
     sits: ['atrasado', 'hoje', 'emdia', 'semdata'],
   },
   correcao: {
-    cols: ['dataIncidente', 'local', 'responsavel', 'dataCorrecao', 'correcaoPara', 'motivoCorrecao', 'sit', 'observacao'],
+    cols: ['dataIncidente', 'dataEmail', 'local', 'responsavel', 'dataCorrecao', 'motivoCorrecao', 'pedidos', 'sit', 'observacao'],
     sort: { key: 'dataCorrecao', dir: 1 },
     actions: [['devolutiva', 'Registrar devolutiva', 'go'], ['liberar', 'Liberar no Fluig'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']],
     sits: [],
@@ -1504,13 +1660,13 @@ const VIEWS = {
     sits: ['tratar', 'postergado'],
   },
   conferencia: {
-    cols: ['dataIncidente', 'local', 'responsavel', 'limite', 'libInfo', 'fluig', 'sit', 'observacao'],
+    cols: ['dataIncidente', 'dataEmail', 'local', 'responsavel', 'limite', 'libInfo', 'fluig', 'sit', 'observacao'],
     sort: { key: 'libInfo', dir: 1 },
     actions: [['conferir', 'Conferir', 'go'], ['devolver', 'Devolver para pendentes'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']],
     sits: [],
   },
   liberados: {
-    cols: ['dataIncidente', 'local', 'responsavel', 'limite', 'libInfo', 'fluig', 'confInfo', 'noPrazo', 'observacao'],
+    cols: ['dataIncidente', 'dataEmail', 'local', 'responsavel', 'limite', 'libInfo', 'fluig', 'confInfo', 'noPrazo', 'observacao'],
     sort: { key: 'confInfo', dir: -1 },
     actions: [['desconferir', 'Voltar para conferência'], ['reabrir', 'Reabrir em pendentes'], ['editar', 'Editar'], ['excluir', 'Excluir', 'del']],
     sits: [],
@@ -1524,25 +1680,28 @@ function needsAnalysisFollowup(inc) {
     businessBetween(inc.dataIncidente, state.today) > 4;
 }
 function correctionNeedsFollowup(inc) {
-  return inc.status === 'correcao' && !!inc.dataCorrecao &&
-    businessBetween(inc.dataCorrecao, state.today) >= 2;
+  if (inc.status !== 'correcao' || !inc.dataCorrecao) return false;
+  const prox = proximoPedido(inc);
+  return !!prox && prox <= state.today;
 }
 function monthKey(date){ return date ? String(date).slice(0,7) : ''; }
 function jumpToMonth(month){
   // mostra todos os incidentes ainda não finalizados daquele mês, de qualquer etapa
   state.view='pendentes'; state.filters.mesBase='dataIncidente'; state.filters.mes=month;
-  state.filters.sit=''; state.filters.follow='abertos'; state.sort={key:null,dir:1}; render(); animatePanel();
+  state.filters.sit=''; state.filters.follow='todos'; state.sort={key:null,dir:1}; render(); animatePanel();
 }
 function renderStageMonitor(){
   const openIncidents = state.incidents.filter(i => i.status !== 'liberado');
   const pending = state.incidents.filter(i => i.status === 'pendente');
+  // acumulado por mês do incidente: todas as etapas, inclusive finalizados
   const months = {};
-  openIncidents.forEach(i=>{ const m=monthKey(i.dataIncidente); if(m) months[m]=(months[m]||0)+1; });
+  state.incidents.forEach(i=>{ const m=monthKey(i.dataIncidente); if(!m) return; const o=months[m]||(months[m]={tot:0,fin:0}); o.tot++; if(i.status==='liberado') o.fin++; });
   const monthRows=Object.entries(months).sort((a,b)=>b[0].localeCompare(a[0]));
-  $('monthlyOpenTotal').textContent=openIncidents.length;
+  const mesAtual=state.today.slice(0,7), doMes=months[mesAtual]||{tot:0,fin:0};
+  $('monthlyOpenTotal').innerHTML=`${doMes.tot}<small class="m-of"> em ${fmtMes(mesAtual)} · ${openIncidents.length} em aberto no total</small>`;
   $('monthlyOpenList').innerHTML=monthRows.length
-    ? monthRows.slice(0,6).map(([m,n])=>`<button type="button" class="month-chip${state.filters.follow==='abertos'&&state.filters.mes===m?' active':''}" data-month="${m}" title="Ver os ${n} incidente(s) ainda não finalizado(s) de ${fmtMes(m)}">${fmtMes(m)} · ${n}</button>`).join('')
-    : '<span class="m-note">Nenhuma pendência registrada.</span>';
+    ? monthRows.slice(0,8).map(([m,o])=>`<button type="button" class="month-chip${state.filters.follow==='todos'&&state.filters.mes===m?' active':''}" data-month="${m}" title="${fmtMes(m)}: ${o.tot} incidente(s) — ${o.tot-o.fin} em aberto e ${o.fin} finalizado(s)">${fmtMes(m)} · <b>${o.tot}</b><span class="mc-split">${o.tot-o.fin} abertos · ✓${o.fin}</span></button>`).join('')
+    : '<span class="m-note">Nenhum incidente registrado.</span>';
   const noAnalysis=pending.filter(needsAnalysisFollowup);
   const correction=state.incidents.filter(correctionNeedsFollowup);
   $('noAnalysisCount').textContent=noAnalysis.length;
@@ -1560,14 +1719,15 @@ function renderStageMonitor(){
   const c=$('alertCorrectionAge');
   c.classList.toggle('hidden',!correction.length);
   c.innerHTML=correction.length
-    ? `<span><b>Cobrar devolutiva:</b> ${correction.length===1?'1 incidente está':'Existem '+correction.length+' incidentes'} em correção há 2 dias úteis ou mais.</span><button class="btn" data-follow="correcao_2">Ver correções</button>`
+    ? `<span><b>📣 Pedir retorno:</b> ${correction.length===1?'1 incidente em correção precisa':correction.length+' incidentes em correção precisam'} de novo pedido de retorno (a cada 2 dias úteis). Depois de pedir, clique em “Pedi retorno”.</span><button class="btn" data-follow="correcao_2">Ver correções</button>`
     : '';
 }
 /* ---------------- Filtros ---------------- */
 function filtered(view = state.view, applyFilters = true) {
   const f = state.filters; const q = norm(state.search);
   const todosAbertos = applyFilters && view === state.view && (f.follow === 'abertos' || f.follow === 'comentarios');
-  return state.incidents.filter(i => (todosAbertos ? i.status !== 'liberado' : viewOf(i) === view)).filter(i => {
+  const todasEtapas = applyFilters && view === state.view && f.follow === 'todos';
+  return state.incidents.filter(i => (todasEtapas ? true : todosAbertos ? i.status !== 'liberado' : viewOf(i) === view)).filter(i => {
     if (applyFilters && f.follow === 'comentarios') { const m = auxMeta[i.id]; if (!(m && m.alert && !m.alertDone)) return false; }
     if (!applyFilters) return true;
     if (f.mes) { const d = i[f.mesBase]; if (!d || d.slice(0, 7) !== f.mes) return false; }
@@ -1585,6 +1745,14 @@ function filtered(view = state.view, applyFilters = true) {
     }
     return true;
   });
+}
+function mesPassado() { const d = parseISO(state.today); const x = new Date(d.getFullYear(), d.getMonth() - 1, 1); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}`; }
+function aplicarAtalho(q) {
+  const f = state.filters;
+  if (q === 'mes_atual' || q === 'mes_passado') { const m = q === 'mes_atual' ? state.today.slice(0, 7) : mesPassado(); f.mes = f.mes === m ? '' : m; render(); return; }
+  if (q === 'atrasado' || q === 'hoje') { const off = state.view === 'pendentes' && f.sit === q; goView('pendentes', { sit: off ? '' : q, mes: f.mes, local: f.local, resp: f.resp, tipo: f.tipo }); return; }
+  const off = f.follow === q;
+  goView(q === 'correcao_2' ? 'correcao' : 'pendentes', { follow: off ? '' : q, mes: q === 'abertos' ? f.mes : q === 'todos' ? (f.mes || state.today.slice(0, 7)) : '' });
 }
 const uniq = key => [...new Set(state.incidents.map(i => i[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
@@ -1606,6 +1774,26 @@ function renderFilters() {
   f.mes = $('fMes').value; f.local = $('fLocal').value; f.resp = $('fResp').value; f.tipo = $('fTipo').value; f.sit = $('fSit').value; $('fFollow').value = f.follow || '';
   const n = ['mes', 'local', 'resp', 'tipo', 'sit', 'follow'].filter(k => f[k]).length;
   $('filterBadge').textContent = n; $('filterBadge').classList.toggle('hidden', !n);
+  // chips dos filtros ativos (cada um com ×) e contagem de resultados
+  const follows = { todos: 'Acumulado (todas as etapas)', sem_analise: 'Sem análise +4 dias', correcao_2: 'Pedir retorno', abertos: 'Tudo em aberto', comentarios: 'Retorno sinalizado' };
+  const ativos = [
+    f.mes && ['mes', `Mês: ${fmtMes(f.mes)}${f.mesBase === 'dataEmail' ? ' (e-mail)' : ''}`],
+    f.local && ['local', `Local: ${f.local}`], f.resp && ['resp', `Responsável: ${f.resp}`], f.tipo && ['tipo', `Tipo: ${f.tipo}`],
+    f.sit && ['sit', `Situação: ${SIT[f.sit] ? SIT[f.sit].label : f.sit}`], f.follow && ['follow', follows[f.follow] || f.follow],
+    state.search && ['search', `Busca: “${state.search}”`],
+  ].filter(Boolean);
+  const total = filtered().length;
+  $('fltActive').classList.toggle('hidden', !ativos.length);
+  $('fltActive').innerHTML = ativos.map(([k, t]) => `<button type="button" class="fchip" data-unset="${k}" title="Remover este filtro">${esc(t)}<span aria-hidden="true">×</span></button>`).join('') +
+    `<span class="fcount">${plural(total, 'resultado', 'resultados')}</span><button type="button" class="link-btn" data-clear>limpar tudo</button>`;
+  $('fltCount').textContent = plural(total, 'resultado', 'resultados') + ' com os filtros atuais';
+  const mesAtual = state.today.slice(0, 7);
+  document.querySelectorAll('[data-quick]').forEach(b => {
+    const q = b.dataset.quick;
+    const on = (q === 'mes_atual' && f.mes === mesAtual) || (q === 'mes_passado' && f.mes && f.mes === mesPassado()) ||
+      (q === f.sit) || (q === f.follow);
+    b.classList.toggle('on', !!on);
+  });
   ['dlLocal:local', 'dlResp:responsavel', 'dlTipo:tipo'].forEach(p => {
     const [id, key] = p.split(':'); $(id).innerHTML = uniq(key).map(v => `<option value="${esc(v)}">`).join('');
   });
@@ -1613,7 +1801,7 @@ function renderFilters() {
 
 /* Comentários, etiquetas e alertas: gravados na planilha (aba "Comentários e etiquetas")
    e compartilhados com todos que usam o app. O navegador guarda só uma cópia para abrir rápido. */
-const APP_VERSAO = '2026-11-26';
+const APP_VERSAO = '20261216-142710';
 const META_KEY = 'ci_aux_metadata_v1';
 let serverInfo = { carregado: false, versao: '', meta: false };
 const META_MIGRATED_KEY = 'ci_meta_migrated_v1';
@@ -1660,7 +1848,8 @@ async function migrarMetaLocal() {
   for (const [id, op] of ops) await metaChange(id, op);
   if (ops.length) toast(`${ops.length} comentário(s)/etiqueta(s) deste navegador foram compartilhados na planilha.`);
 }
-const autorNome = () => ls.get('ci_autor', '');
+const autorNome = () => '';
+try { ['ci_autor', 'ci_last_liberador', 'ci_last_conferente', 'ci_last_fluig1'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignora */ }
 function localMetaHtml(inc){ const m=metaFor(inc.id); let h='';
   if(m.tag==='aguardar') h+='<span class="local-tag wait">Aguardar</span>';
   if(m.tag==='liberado_antecipado') h+='<span class="local-tag ready" title="Liberado antes dos 4 dias úteis">✓ Já liberado</span>';
@@ -1681,14 +1870,13 @@ function renderComments(){ const m=metaFor(commentTargetId), list=$('commentList
 }
 function saveComment(){ const value=$('commentText').value.trim(); if(!value){toast('Digite o comentário antes de registrar.',true);return;}
   const author=$('commentAuthor').value.trim(); if(!author){ toast('Informe seu nome para todos saberem quem escreveu.', true); $('commentAuthor').focus(); return; }
-  ls.set('ci_autor', author);
   const op={ type:'comment', comment:{ id:'c_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind:$('commentKind').value, text:value, at:new Date().toISOString(), author } };
   if($('commentAlert').checked) op.alert=true;
   metaChange(commentTargetId, op);
   $('commentText').value=''; $('commentAlert').checked=false; renderComments();
   toast(MODE==='local'?'Comentário registrado.':'Comentário registrado e compartilhado com todos.'); }
 function toggleLocalTag(id,tag){ const m=metaFor(id); const novo=m.tag===tag?'':tag; metaChange(id,{type:'tag',tag:novo}); toast(novo?'Etiqueta aplicada para todos.':'Etiqueta removida.'); }
-function toggleLearnerAlert(id){ const m=metaFor(id); metaChange(id,{type:'alertDone',done:!m.alertDone,by:autorNome()}); toast(metaFor(id).alertDone?'Alerta marcado como conferido.':'Alerta reativado.'); }
+function toggleLearnerAlert(id){ const m=metaFor(id); metaChange(id,{type:'alertDone',done:!m.alertDone,by:''}); toast(metaFor(id).alertDone?'Alerta marcado como conferido.':'Alerta reativado.'); }
 /* ---------------- Indicadores ---------------- */
 const insState = { period: '6', local: '' };
 const MES_CURTO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -1945,8 +2133,9 @@ function render() {
   ac.innerHTML = `<span>🔍 ${nConf === 1 ? '1 liberação aguarda' : `${nConf} liberações aguardam`} a sua conferência para ser finalizada.</span><button class="btn" data-goto="conferencia">Conferir agora</button>`;
 
   document.body.dataset.view = state.view;
-  const abertos = state.filters.follow === 'abertos' || state.filters.follow === 'comentarios';
-  $('stageTitle').textContent = state.filters.follow === 'comentarios' ? 'Retornos para conferir' : abertos ? `Em aberto${state.filters.mes ? ' · ' + fmtMes(state.filters.mes) : ''}` : VIEW_LABEL[state.view];
+  const todos = state.filters.follow === 'todos';
+  const abertos = todos || state.filters.follow === 'abertos' || state.filters.follow === 'comentarios';
+  $('stageTitle').textContent = todos ? `Acumulado${state.filters.mes ? ' · ' + fmtMes(state.filters.mes) : ''}` : state.filters.follow === 'comentarios' ? 'Retornos para conferir' : abertos ? `Em aberto${state.filters.mes ? ' · ' + fmtMes(state.filters.mes) : ''}` : VIEW_LABEL[state.view];
   if (abertos) document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
   $('stageDesc').textContent = {
     pendentes: `Aguardando análise e liberação no Fluig • prazo de ${state.settings.prazoPadrao} dias úteis a partir do e-mail`,
@@ -1955,8 +2144,14 @@ function render() {
     conferencia: 'Liberados no Fluig • confira para finalizar ou devolva',
     liberados: 'Conferidos e concluídos',
   }[state.view];
-  if (abertos) $('stageDesc').innerHTML = 'Todas as etapas, exceto finalizados • <button type="button" class="link-btn" data-clear>voltar para Pendentes</button>';
-  const V = VIEWS[state.view];
+  const mixRows = abertos ? filtered() : [];
+  if (abertos) {
+    const fin = mixRows.filter(i => i.status === 'liberado').length;
+    $('stageDesc').innerHTML = (todos ? `Todas as etapas, inclusive finalizados • ${mixRows.length - fin} em aberto · ✓ ${fin} finalizados` : 'Todas as etapas, exceto finalizados') +
+      ' • <button type="button" class="link-btn" data-clear>voltar para Pendentes</button>';
+  }
+  const V0 = VIEWS[state.view];
+  const V = abertos ? Object.assign({}, V0, { cols: ['etapa'].concat(V0.cols.filter(c => c !== 'dias' && c !== 'observacao')) }) : V0;
   const sort = state.sort.key ? state.sort : V.sort;
   const rows = filtered().map(i => ({ i, x: info(i) }));
   const col = C[sort.key];
@@ -1974,7 +2169,7 @@ function render() {
 
   const tbodyHtml = rows.map(({ i, x }) =>
     `<tr class="s-${x.sit}${correctionNeedsFollowup(i) ? ' corr-aging' : ''}${metaFor(i.id).tag === 'liberado_antecipado' ? ' tag-ready' : ''}" data-id="${esc(i.id)}">` +
-    V.cols.map(k => `<td class="${C[k].cls || ''}" data-label="${C[k].t}">${C[k].h(i, x)}${k === 'observacao' ? localMetaHtml(i) : ''}${k === 'sit' && correctionNeedsFollowup(i) ? '<span class="row-alert">● Cobrar devolutiva · 2+ dias úteis</span>' : ''}</td>`).join('') +
+    V.cols.map(k => `<td class="${C[k].cls || ''}" data-label="${C[k].t}">${C[k].h(i, x)}${k === 'observacao' ? localMetaHtml(i) : ''}</td>`).join('') +
     (state.canEdit ? `<td class="cell-actions"><div class="actions">${actionsHtml(i)}</div></td>` : '') + '</tr>'
   ).join('');
   if (tbodyHtml !== lastTbody) { $('grid').querySelector('tbody').innerHTML = tbodyHtml; lastTbody = tbodyHtml; }
@@ -1999,6 +2194,11 @@ function render() {
   $('btnLock').classList.toggle('hidden', !state.pinRequired);
   $('btnLock').innerHTML = state.canEdit ? '🔓 <span class="lbl">Sair da edição</span>' : '🔒 <span class="lbl">Entrar para editar</span>';
   $('modeInfo').classList.toggle('hidden', state.canEdit);
+  // contadores que pedem providência piscam na barra lateral
+  const nAtr = state.incidents.filter(i => viewOf(i) === 'pendentes' && ['atrasado', 'hoje'].includes(info(i).sit)).length;
+  $('nPend').classList.toggle('urgent', nAtr > 0);
+  $('nCorr').classList.toggle('urgent', state.incidents.some(correctionNeedsFollowup));
+  document.querySelectorAll('#counters [data-sit="atrasado"], #counters [data-sit="hoje"]').forEach(el => el.classList.toggle('urgent', !el.classList.contains('zero')));
   const semMeta = MODE !== 'local' && serverInfo.carregado && !serverInfo.meta;
   const am = $('alertMeta');
   am.classList.toggle('hidden', !semMeta);
@@ -2008,6 +2208,35 @@ function render() {
 }
 
 /* ---------------- Transições e navegação ---------------- */
+/* ---------------- Nova versão publicada: pede para recarregar ---------------- */
+let versaoAvisada = false;
+function avisarNovaVersao() {
+  if (versaoAvisada || APP_VERSAO.startsWith('__')) return;
+  versaoAvisada = true;
+  $('updBar').classList.remove('hidden');
+}
+async function checarVersaoPagina() {
+  if (MODE === 'gas' || versaoAvisada || !/^https?:/.test(location.protocol)) return;
+  try {
+    const r = await fetch(location.href.split('#')[0], { cache: 'no-store' });
+    const t = await r.text();
+    const m = t.match(/const APP_VERSAO = '([^']+)'/);
+    if (m && m[1] !== APP_VERSAO) avisarNovaVersao();
+  } catch (e) { /* sem internet: tenta depois */ }
+}
+
+/** Troca de etapa/filtro com transição suave */
+function goView(view, extra) {
+  const aplicar = () => {
+    state.view = view; state.filters.sit = ''; state.filters.follow = ''; state.sort = { key: null, dir: 1 };
+    Object.assign(state.filters, extra || {}); render();
+  };
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !reduz) document.startViewTransition(aplicar);
+  else { aplicar(); animatePanel(); }
+  closeSidebar();
+  const sc = document.querySelector('.sheet-scroll'); if (sc) sc.scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' });
+}
 function animatePanel() {
   const p = document.querySelector('.panel'); if (!p) return;
   p.classList.remove('page-enter'); void p.offsetWidth; p.classList.add('page-enter');
@@ -2031,12 +2260,24 @@ const NOTICE_SRC = [['alertNoAnalysis', 'follow', 'Cobrança'], ['alertCorrectio
 const NOTICE_SEEN_KEY = 'ci_notice_seen_v1';
 let noticeSeen = (() => { try { return new Set(JSON.parse(sessionStorage.getItem(NOTICE_SEEN_KEY)) || []); } catch (e) { return new Set(); } })();
 let noticeList = [];
+const urgentShown = {};
 function syncNotices() {
   noticeList = NOTICE_SRC.map(([id, cls, label]) => {
     const el = $(id);
     if (!el || el.classList.contains('hidden') || !el.innerHTML.trim()) return null;
     return { id, cls, label, html: el.innerHTML, sig: id + '|' + el.textContent.replace(/\s+/g, ' ').trim() };
   }).filter(Boolean);
+  const pendInfo = state.incidents.filter(i => viewOf(i) === 'pendentes').map(i => [i, info(i)]);
+  const atras = pendInfo.filter(([, x]) => x.sit === 'atrasado'), hoje = pendInfo.filter(([, x]) => x.sit === 'hoje');
+  const urg = [];
+  if (atras.length) urg.push({ id: 'atrasados', cls: 'urgent', label: '🔴 Vencidos', urgent: true,
+    html: `<span><b>${atras.length === 1 ? '1 incidente está ATRASADO' : atras.length + ' incidentes estão ATRASADOS'}</b> — prazo vencido sem liberação no Fluig: ${atras.slice(0, 3).map(([i]) => esc(i.local || '—') + ' · ' + esc((i.responsavel || '').split(' ')[0])).join(', ')}${atras.length > 3 ? '…' : ''}</span><button class="btn" data-sitgo="atrasado">Resolver agora</button>`,
+    sig: 'atr|' + atras.map(([i]) => i.id).join(',') });
+  if (hoje.length) urg.push({ id: 'hoje', cls: 'today-n', label: '🟠 Vencem hoje', urgent: true,
+    html: `<span><b>${hoje.length === 1 ? '1 incidente vence HOJE' : hoje.length + ' incidentes vencem HOJE'}</b> — último dia para liberar no Fluig.</span><button class="btn" data-sitgo="hoje">Ver</button>`,
+    sig: 'hj|' + hoje.map(([i]) => i.id).join(',') });
+  noticeList = urg.concat(noticeList);
+  noticeList.forEach(x => { if (x.id === 'alertCorrectionAge' || x.id === 'alertNoAnalysis') x.urgent = true; });
   const retornos = state.incidents.filter(i => i.status !== 'liberado' && auxMeta[i.id] && auxMeta[i.id].alert && !auxMeta[i.id].alertDone);
   if (retornos.length) noticeList.push({ id: 'cmt', cls: 'cmt', label: 'Comentários',
     html: `<span>💬 ${retornos.length === 1 ? '1 incidente tem' : retornos.length + ' incidentes têm'} retorno sinalizado para conferir.</span><button class="btn" data-follow="comentarios">Ver</button>`,
@@ -2046,11 +2287,18 @@ function syncNotices() {
   $('btnBell').title = n ? `Notificações (${n})` : 'Sem notificações';
   $('npSub').textContent = n ? (n === 1 ? '1 aviso ativo' : `${n} avisos ativos`) : '';
   $('noticeList').innerHTML = n
-    ? noticeList.map(x => `<div class="alert ${x.cls}"><span class="n-label">${x.label}</span>${x.html}</div>`).join('')
+    ? noticeList.map(x => `<div class="alert ${x.cls}${x.urgent ? ' urgent-toast' : ''}"><span class="n-label">${x.label}</span>${x.html}</div>`).join('')
     : '<div class="np-empty">✓ Nenhum aviso no momento.</div>';
+  const temUrgente = noticeList.some(x => x.urgent);
+  $('btnBell').classList.toggle('urgent', temUrgente);
+  document.body.classList.toggle('has-urgent', temUrgente);
+  // avisos urgentes voltam a aparecer a cada 20 minutos enquanto existirem
+  const agora = Date.now();
+  noticeList.forEach(x => { if (x.urgent && agora - (urgentShown[x.id] || 0) > 20 * 60 * 1000) noticeSeen.delete(x.sig); });
   let novos = 0;
   noticeList.forEach((x, k) => {
     if (noticeSeen.has(x.sig)) return;
+    if (x.urgent) urgentShown[x.id] = agora;
     noticeSeen.add(x.sig); novos++;
     setTimeout(() => showNoticeToast(x), 120 + k * 260);
   });
@@ -2062,7 +2310,7 @@ function syncNotices() {
 function showNoticeToast(x) {
   const stack = $('notificationStack');
   const el = document.createElement('div');
-  el.className = `alert notice-toast ${x.cls}`;
+  el.className = `alert notice-toast ${x.cls}${x.urgent ? ' urgent-toast' : ''}`;
   el.setAttribute('role', 'status');
   el.innerHTML = `<span class="n-label">${x.label}</span>${x.html}<button type="button" class="n-close" aria-label="Fechar aviso">×</button>`;
   stack.appendChild(el);
@@ -2072,7 +2320,7 @@ function showNoticeToast(x) {
     el.classList.add('fade');
     setTimeout(() => el.remove(), 1300);
   };
-  const arm = () => { clearTimeout(timer); timer = setTimeout(fade, 7000); };
+  const arm = () => { clearTimeout(timer); timer = setTimeout(fade, x.urgent ? 25000 : 7000); };
   el.addEventListener('mouseenter', () => clearTimeout(timer));
   el.addEventListener('mouseleave', arm);
   el.addEventListener('click', e => { if (e.target.closest('.n-close') || e.target.closest('[data-goto],[data-follow]')) fade(); });
@@ -2089,13 +2337,13 @@ function toggleNoticePanel(force) {
 const byId = id => state.incidents.find(i => i.id === id);
 const resumo = i => [fmtBR(i.dataIncidente), i.local, i.responsavel].filter(Boolean).join(' • ');
 
-async function upsert(inc, msg, undoPrev) {
+async function upsert(inc, msg, undoPrev, code) {
   inc.atualizadoEm = new Date().toISOString();
   const idx = state.incidents.findIndex(x => x.id === inc.id);
   if (idx >= 0) state.incidents[idx] = inc; else state.incidents.push(inc);
   render();
-  if (msg) toast(msg, false, undoPrev ? ['Desfazer', () => upsert(undoPrev, 'Alteração desfeita.')] : null);
-  await sendOp({ type: 'save', inc });
+  if (msg) toast(msg, false, undoPrev ? ['Desfazer', () => upsert(undoPrev, 'Alteração desfeita.', null, code)] : null);
+  await sendOp({ type: 'save', inc, code: code || '' });
 }
 
 function onTableAction(act, id) {
@@ -2110,22 +2358,94 @@ function onTableAction(act, id) {
   if (act === 'postergar') return openPostergar(inc);
   if (act === 'excluir') return confirmDelete(inc);
   if (act === 'retomar') return upsert({ ...inc, status: 'pendente' }, 'Incidente retomado e devolvido para Pendentes.', { ...inc });
-  if (act === 'reabrir') return upsert({ ...inc, status: 'pendente', dataLiberacao: '', obsLiberacao: '', liberadoPor: '', dataConferencia: '', conferidoPor: '', obsConferencia: '' }, 'Incidente reaberto em Pendentes.', { ...inc });
-  if (act === 'desconferir') return upsert({ ...inc, status: 'conferencia', dataConferencia: '', conferidoPor: '', obsConferencia: '' }, 'Voltou para A conferir.', { ...inc });
+  if (act === 'reabrir') return comCodigo(inc, 'pendente', 'reabrir em Pendentes', code => upsert({ ...inc, status: 'pendente', dataLiberacao: '', obsLiberacao: '', liberadoPor: '', dataConferencia: '', conferidoPor: '', obsConferencia: '' }, 'Incidente reaberto em Pendentes.', { ...inc }, code));
+  if (act === 'desconferir') return comCodigo(inc, 'conferencia', 'voltar para A conferir', code => upsert({ ...inc, status: 'conferencia', dataConferencia: '', conferidoPor: '', obsConferencia: '' }, 'Voltou para A conferir.', { ...inc }, code));
+  if (act === 'pedir') return registrarPedido(inc);
   if (act === 'correcao') return openCorrecao(inc);
   if (act === 'devolutiva') return openDevolutiva(inc);
   if (act === 'conferir') return openConferir(inc, false);
   if (act === 'devolver') return openConferir(inc, true);
 }
 
+/* Código para alterar em "A conferir" e "Finalizados": pedido TODA vez, nunca fica guardado */
+const precisaCodigo = (inc, novoStatus) => MODE !== 'local' && state.confLock &&
+  (inc.status === 'conferencia' || inc.status === 'liberado' || novoStatus === 'liberado');
+let codeResolve = null;
+function askCode(acao) {
+  return new Promise(res => {
+    codeResolve = res;
+    $('codeAcao').textContent = acao;
+    $('codeInput').value = ''; $('codeErr').classList.add('hidden');
+    $('dlgCode').showModal(); setTimeout(() => $('codeInput').focus(), 40);
+  });
+}
+async function submitCode(e) {
+  e.preventDefault();
+  const code = $('codeInput').value.trim();
+  if (!code) { $('codeInput').focus(); return; }
+  $('codeOk').disabled = true;
+  let ok = false;
+  try { ok = await Store.checkConf(code); } catch (err) { toast('Não foi possível conferir o código: ' + err.message, true); }
+  $('codeOk').disabled = false;
+  if (!ok) { $('codeErr').classList.remove('hidden'); $('codeInput').select(); return; }
+  $('codeInput').value = '';
+  const r = codeResolve; codeResolve = null; $('dlgCode').close(); if (r) r(code);
+}
+function cancelCode() { const r = codeResolve; codeResolve = null; if (r) r(null); }
+/** Executa a ação só depois do código, quando a etapa exige */
+async function comCodigo(inc, novoStatus, acao, fn) {
+  if (!precisaCodigo(inc, novoStatus)) return fn('');
+  const code = await askCode(acao);
+  if (code) return fn(code);
+}
+
+/* ---------------- Nº do Fluig: evita duplicidade ---------------- */
+const fluigKey = v => String(v || '').replace(/\D/g, '') || norm(v);
+function duplicadoFluig(fluig, id) {
+  const k = fluigKey(fluig); if (!k) return null;
+  return state.incidents.find(i => i.id !== id && fluigKey(i.fluig) === k) || null;
+}
+function checarFluigCampo(input, hint, id) {
+  const d = duplicadoFluig(input.value, id);
+  hint.classList.toggle('hidden', !d);
+  hint.innerHTML = d ? `⚠ Este nº já existe: <b>${esc(resumo(d))}</b> (${VIEW_LABEL[viewOf(d)]})` : '';
+}
+function askConfirm(titulo, msg, okLabel) {
+  return new Promise(res => {
+    $('cTitle').textContent = titulo; $('cMsg').textContent = msg;
+    const ok = $('cOk'); const old = ok.textContent; ok.textContent = okLabel; ok.classList.remove('danger'); ok.classList.add('primary');
+    const fim = v => { ok.textContent = old; ok.classList.add('danger'); ok.classList.remove('primary'); $('dlgConfirm').removeEventListener('close', onClose); res(v); };
+    const onClose = () => fim(false);
+    ok.onclick = () => { $('dlgConfirm').removeEventListener('close', onClose); $('dlgConfirm').close(); fim(true); };
+    $('dlgConfirm').addEventListener('close', onClose);
+    $('dlgConfirm').showModal();
+  });
+}
+
+/* ---------------- Correção: pedir retorno a cada 2 dias úteis ---------------- */
+const pedidosDe = inc => String(inc.pedidosRetorno || '').split(/[;,|\s]+/).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+function addUteis(iso, n) { let c = iso, k = 0; while (k < n) { c = addDays(c, 1); if (isBusiness(c)) k++; } return c; }
+function proximoPedido(inc) {
+  const p = pedidosDe(inc); const base = p.length ? p[p.length - 1] : inc.dataCorrecao;
+  return base ? addUteis(base, 2) : '';
+}
+function registrarPedido(inc) {
+  const p = pedidosDe(inc);
+  if (p[p.length - 1] === state.today) { toast('O pedido de retorno de hoje já foi registrado.'); return; }
+  p.push(state.today);
+  upsert({ ...inc, pedidosRetorno: p.join(';') }, `Pedido de retorno nº ${p.length} registrado. Próximo em ${fmtBR(addUteis(state.today, 2))}.`, { ...inc });
+}
+
 function confirmDelete(inc) {
   $('cMsg').textContent = 'Tem certeza que deseja excluir este registro? Essa ação não poderá ser desfeita.';
   $('cTitle').textContent = `Excluir registro${resumo(inc) ? ' – ' + resumo(inc) : ''}`;
-  $('cOk').onclick = async () => {
+  $('cOk').onclick = () => {
     $('dlgConfirm').close();
-    state.incidents = state.incidents.filter(x => x.id !== inc.id);
-    render(); toast('Registro excluído.');
-    await sendOp({ type: 'del', id: inc.id });
+    setTimeout(() => comCodigo(inc, '', 'excluir este registro', async code => {
+      state.incidents = state.incidents.filter(x => x.id !== inc.id);
+      render(); toast('Registro excluído.');
+      await sendOp({ type: 'del', id: inc.id, info: deviceInfo(), code });
+    }), 220);
   };
   $('dlgConfirm').showModal();
 }
@@ -2136,6 +2456,7 @@ function openIncident(inc) {
   editing = inc || null;
   const v = inc || { dataIncidente: '', dataEmail: '', local: '', responsavel: '', tipo: '', prazo: state.settings.prazoPadrao, observacao: '', status: 'pendente' };
   $('incTitle').textContent = inc ? 'Editar incidente' : 'Novo incidente';
+  setTimeout(() => checarFluigCampo($('iFluig'), $('iFluigDup'), inc && inc.id), 0);
   $('iDataInc').value = v.dataIncidente || '';
   $('iDataEmail').value = v.dataEmail || '';
   $('iDataEmail').disabled = !!inc && !!v.dataEmail;
@@ -2202,9 +2523,12 @@ function submitIncident(e) {
   if (s !== 'liberado' && s !== 'conferencia') inc.dataLiberacao = '';
   if (s !== 'liberado') inc.dataConferencia = '';
   const prev = editing ? { ...editing } : null;
-  $('dlgIncident').close();
   const destino = VIEW_LABEL[VIEW_OF_STATUS[s]];
-  upsert(inc, editing ? 'Alterações salvas.' : `Incidente salvo em ${destino}.`, prev);
+  const salvar = code => { $('dlgIncident').close(); upsert(inc, editing ? 'Alterações salvas.' : `Incidente salvo em ${destino}.`, prev, code); };
+  const dup = duplicadoFluig(inc.fluig, inc.id);
+  const seguir = () => (prev ? comCodigo(prev, s, 'salvar as alterações', salvar) : comCodigo(inc, s, 'salvar como finalizado', salvar));
+  if (dup) return askConfirm('Nº do Fluig já cadastrado', `O Fluig ${inc.fluig} já está no registro ${resumo(dup)} (${VIEW_LABEL[viewOf(dup)]}). Salvar mesmo assim?`, 'Salvar mesmo assim').then(ok => ok && seguir());
+  seguir();
 }
 
 /* ---------------- Liberar / Postergar ---------------- */
@@ -2212,8 +2536,9 @@ let actionTarget = null;
 function openLiberar(inc) {
   actionTarget = inc;
   $('libResumo').textContent = resumo(inc);
+  setTimeout(() => checarFluigCampo($('lFluig'), $('lFluigDup'), inc.id), 0);
   $('lData').value = state.today; $('lFluig').value = inc.fluig || ''; $('lObs').value = inc.obsLiberacao || '';
-  $('lPor').value = inc.liberadoPor || ls.get('ci_last_liberador', '');
+  $('lPor').value = '';
   $('dlgLiberar').showModal(); setTimeout(() => $('lFluig').focus(), 30);
 }
 function submitLiberar(e) {
@@ -2221,8 +2546,9 @@ function submitLiberar(e) {
   if (!$('lData').value) { toast('Informe a data da liberação.', true); return; }
   const prev = { ...actionTarget };
   const por = $('lPor').value.trim();
-  if (por) ls.set('ci_last_liberador', por);
   const inc = { ...actionTarget, status: 'conferencia', dataLiberacao: $('lData').value, fluig: $('lFluig').value.trim(), obsLiberacao: $('lObs').value.trim(), liberadoPor: por };
+  const dup = duplicadoFluig(inc.fluig, inc.id);
+  if (dup && !confirm(`O Fluig ${inc.fluig} já está no registro ${resumo(dup)}. Continuar mesmo assim?`)) return;
   $('dlgLiberar').close();
   upsert(inc, 'Liberado no Fluig. Agora aguarda a conferência em “A conferir”.', prev);
 }
@@ -2316,14 +2642,13 @@ function openConferir(inc, devolver) {
     ['Data limite', fmtBR(x.limite)], ['Prazo', x.noPrazo === undefined ? '—' : (x.noPrazo ? '<span class="ok-t">No prazo</span>' : '<span class="late-t">Fora do prazo</span>')],
     ['Obs. da liberação', esc(inc.obsLiberacao) || '—'],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  $('cfData').value = state.today; $('cfPor').value = ls.get('ci_last_conferente', ''); $('cfObs').value = '';
+  $('cfData').value = state.today; $('cfPor').value = ''; $('cfObs').value = '';
   $('cfObsLabel').classList.toggle('req', devolver);
   $('dlgConferir').showModal(); setTimeout(() => (devolver ? $('cfObs') : $('cfPor')).focus(), 30);
 }
 function conferir(aprovar) {
   const obs = $('cfObs').value.trim(), por = $('cfPor').value.trim();
   if (!aprovar && !obs) { toast('Escreva o motivo da devolução no campo Observação.', true); $('cfObsLabel').classList.add('req'); $('cfObs').focus(); return; }
-  if (por) ls.set('ci_last_conferente', por);
   const prev = { ...actionTarget };
   let inc;
   if (aprovar) {
@@ -2334,7 +2659,8 @@ function conferir(aprovar) {
       observacao: actionTarget.observacao ? `${nota} | ${actionTarget.observacao}` : nota };
   }
   $('dlgConferir').close();
-  upsert(inc, aprovar ? 'Conferido e finalizado.' : 'Devolvido para Pendentes com o motivo na observação.', prev);
+  setTimeout(() => comCodigo(prev, inc.status, aprovar ? 'aprovar e finalizar' : 'devolver para Pendentes',
+    code => upsert(inc, aprovar ? 'Conferido e finalizado.' : 'Devolvido para Pendentes com o motivo na observação.', prev, code)), 220);
 }
 
 /* ---------------- Feriados e configurações ---------------- */
@@ -2618,6 +2944,8 @@ function applyData(d) {
     state.holidays = (d && d.holidays) || [];
     if (d && d.settings) state.settings = Object.assign({ prazoPadrao: 4, contarDiaEnvio: false }, d.settings);
     state.pinRequired = !!(d && d.pinRequired);
+    state.confLock = !!(d && d.confLock);
+    if (MODE === 'gas' && d && d.appVersao && d.appVersao !== APP_VERSAO && performance.now() > 120000) avisarNovaVersao();
     if (!state.pinRequired) state.canEdit = true;
     else if (!state.pin) {
       // senha guardada na sessão: libera na hora; o servidor confere ao salvar
@@ -2741,6 +3069,26 @@ function applyBrand() {
 function bind() {
   applyBrand();
   document.querySelectorAll('dialog').forEach(d => { if (!['dlgConfirm', 'dlgPin', 'dlgDiag', 'dlgExport'].includes(d.id)) d.classList.add('drawer'); });
+  $('filters').addEventListener('click', e => { const q = e.target.closest('[data-quick]'); if (q) aplicarAtalho(q.dataset.quick); });
+  $('btnFiltersClose').onclick = () => { $('filters').classList.add('hidden'); $('btnFilters').setAttribute('aria-expanded', 'false'); };
+  $('fltActive').addEventListener('click', e => {
+    const u = e.target.closest('[data-unset]'); if (!u) return;
+    if (u.dataset.unset === 'search') { state.search = ''; $('search').value = ''; } else state.filters[u.dataset.unset] = '';
+    render();
+  });
+  $('btnRefresh').onclick = async () => {
+    const b = $('btnRefresh'); if (b.classList.contains('spin')) return;
+    b.classList.add('spin');
+    try { if (outbox.length) await flushOutbox(); await loadAll(false, true); toast('Dados atualizados.'); }
+    finally { setTimeout(() => b.classList.remove('spin'), 400); }
+  };
+  $('formCode').addEventListener('submit', submitCode);
+  $('updReload').onclick = () => { if (outbox.length) flushOutbox().finally(() => location.reload()); else location.reload(); };
+  setInterval(checarVersaoPagina, 2 * 60 * 1000); setTimeout(checarVersaoPagina, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checarVersaoPagina(); });
+  $('dlgCode').addEventListener('close', cancelCode);
+  $('iFluig').addEventListener('input', () => checarFluigCampo($('iFluig'), $('iFluigDup'), editing && editing.id));
+  $('lFluig').addEventListener('input', () => checarFluigCampo($('lFluig'), $('lFluigDup'), actionTarget && actionTarget.id));
   $('btnSidebar').onclick = () => (document.body.classList.contains('sb-open') ? closeSidebar() : openSidebar());
   $('sbBackdrop').onclick = closeSidebar;
   $('btnBell').onclick = e => { e.stopPropagation(); toggleNoticePanel(); };
@@ -2780,20 +3128,17 @@ function bind() {
 
   document.querySelector('.seg').addEventListener('click', e => {
     const t = e.target.closest('.tab'); if (!t) return;
-    const mudou = state.view !== t.dataset.view || state.filters.sit;
-    state.view = t.dataset.view; state.filters.sit = ''; state.filters.follow = ''; state.sort = { key: null, dir: 1 }; render();
-    if (mudou) animatePanel();
-    closeSidebar();
+    if (state.view === t.dataset.view && !state.filters.sit && !state.filters.follow) return closeSidebar();
+    goView(t.dataset.view);
   });
   $('counters').addEventListener('click', e => {
     const c = e.target.closest('[data-sit]'); if (!c) return;
-    const mudouEtapa = state.view !== 'pendentes';
-    if (mudouEtapa) { state.view = 'pendentes'; state.filters.follow = ''; state.sort = { key: null, dir: 1 }; state.filters.sit = c.dataset.sit; }
-    else state.filters.sit = state.filters.sit === c.dataset.sit ? '' : c.dataset.sit;
-    render(); animatePanel(); closeSidebar();
+    const desligar = state.view === 'pendentes' && state.filters.sit === c.dataset.sit;
+    goView('pendentes', { sit: desligar ? '' : c.dataset.sit });
   });
   document.body.addEventListener('click', e => {
-    const g = e.target.closest('[data-goto]'); if (g) { state.view = g.dataset.goto; state.filters.sit = ''; state.filters.follow=''; state.sort = { key: null, dir: 1 }; render(); }
+    const g = e.target.closest('[data-goto]'); if (g) { goView(g.dataset.goto); }
+    const sg=e.target.closest('[data-sitgo]'); if(sg){ goView('pendentes', { sit: sg.dataset.sitgo }); toggleNoticePanel(false); return; }
     const month=e.target.closest('[data-month]'); if(month) jumpToMonth(month.dataset.month);
     const oi=e.target.closest('[data-open-inc]'); if(oi){ e.stopPropagation(); const inc=byId(oi.dataset.openInc); if(inc) openIncident(inc); return; }
     const follow=e.target.closest('[data-follow]'); if(follow){ state.filters.follow=follow.dataset.follow; state.view=follow.dataset.follow==='correcao_2'?'correcao':'pendentes'; state.filters.sit=''; state.filters.mes=''; state.sort={key:null,dir:1}; render(); animatePanel(); }
